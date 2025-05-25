@@ -9,29 +9,30 @@ const Navbar: React.FC = () => {
     <nav className="navbar">
       <div className="navbar-content">
         <div className="logo">
-          <a href="#home">田中太郎</a>
+          <a href="#home">Hiroto Osaka</a>
         </div>
         <div className="nav-right">
           <ul className="nav-links">
-            <li><a href="#home">{language === 'jp' ? 'ホーム' : 'Home'}</a></li>
-            <li><a href="#about">{language === 'jp' ? 'プロフィール' : 'About'}</a></li>
-            <li><a href="#projects" className="active">{language === 'jp' ? 'プロジェクト' : 'Projects'}</a></li>
-            <li><a href="#publications">{language === 'jp' ? '研究業績' : 'Publications'}</a></li>
-            <li><a href="#blog">{language === 'jp' ? 'ブログ' : 'Blog'}</a></li>
-            <li><a href="#contact">{language === 'jp' ? '連絡先' : 'Contact'}</a></li>
+            <li><a href="#home" className="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
           </ul>
           <div className="language-switch">
-            <button
-              onClick={toggleLanguage}
-              className={`language-button ${language === 'jp' ? 'active' : ''}`}
-            >
-              JP
-            </button>
+            <div className={`lang-slider ${language === 'jp' ? 'jp' : ''}`}></div>
             <button
               onClick={toggleLanguage}
               className={`language-button ${language === 'en' ? 'active' : ''}`}
             >
               EN
+            </button>
+            <button
+              onClick={toggleLanguage}
+              className={`language-button ${language === 'jp' ? 'active' : ''}`}
+            >
+              JP
             </button>
           </div>
         </div>
