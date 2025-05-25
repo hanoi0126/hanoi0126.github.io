@@ -7,12 +7,10 @@ const Footer: React.FC = () => {
 
   const content = {
     jp: {
-      copyright: '© 2024 Hiroto Osaka. All rights reserved.',
-      madeWith: '愛を込めて作成'
+      copyright: '© 2025 Hiroto Osaka. All rights reserved.'
     },
     en: {
-      copyright: '© 2024 Hiroto Osaka. All rights reserved.',
-      madeWith: 'Made with love'
+      copyright: '© 2025 Hiroto Osaka. All rights reserved.'
     }
   };
 
@@ -40,7 +38,6 @@ const Footer: React.FC = () => {
 
       <div className="footer-bottom">
         <p>{content[language].copyright}</p>
-        <p>{content[language].madeWith} ❤️</p>
       </div>
     </footer>
   );
