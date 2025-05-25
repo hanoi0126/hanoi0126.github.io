@@ -1,0 +1,12 @@
+/* グローバルリンクスタイル */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.timeline-content a,
+.timeline-content h4,
+.timeline-content p {
+  text-decoration: none !important;
+  border-bottom: none !important;
+} 
