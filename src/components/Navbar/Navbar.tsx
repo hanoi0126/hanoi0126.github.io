@@ -18,7 +18,6 @@ const Navbar: React.FC = () => {
             <li><a href="#projects">Projects</a></li>
             <li><a href="#publications">Publications</a></li>
             <li><a href="#blog">Blog</a></li>
-            <li><a href="#contact">Contact</a></li>
           </ul>
           <div className="language-switch">
             <div className={`lang-slider ${language === 'jp' ? 'jp' : ''}`}></div>
