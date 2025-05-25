@@ -79,7 +79,7 @@ const About: React.FC = () => {
       <h2 className="section-title">{content[language].title}</h2>
       <div className="about-content">
         <div className="about-image">
-          <span>👨‍💻</span>
+          <img src="/face.jpg" alt="Profile" className="profile-image" />
         </div>
         <div className="about-text">
           <p>{content[language].description1}</p>

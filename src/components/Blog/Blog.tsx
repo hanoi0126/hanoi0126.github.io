@@ -1,19 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import './Blog.css';
 
-interface ZennArticle {
-  id: number;
-  title: string;
-  slug: string;
-  liked_count: number;
-  bookmarked_count: number;
-  emoji: string;
-  path: string;
-  publication: {
-    name: string;
-    display_name: string;
-  };
-}
 
 interface BlogPost {
   id: string;
