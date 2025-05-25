@@ -41,54 +41,15 @@ const INITIAL_BLOG_POSTS: BlogPost[] = [
     tags: ['AWS', 'Slackbot', 'LLM', 'OpenAI API'],
     url: 'https://zenn.dev/neoai/articles/768b65f5655171',
     stats: {
-      likes: 0,
-      bookmarks: 0
+      likes: 115,
+      bookmarks: 55
     }
   }
 ];
 
 const Blog: React.FC = () => {
-  const [blogPosts, setBlogPosts] = useState<BlogPost[]>(INITIAL_BLOG_POSTS);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchZennStats = async () => {
-      try {
-        setIsLoading(true);
-        const response = await fetch('https://zenn.dev/api/articles?username=hiroto0126&order=latest');
-        const data = await response.json();
-        
-        if (data.articles && data.articles.length > 0) {
-          const updatedPosts = INITIAL_BLOG_POSTS.map(post => {
-            const urlSlug = post.url.split('/').pop();
-            const zennArticle = data.articles.find((article: ZennArticle) => 
-              article.slug === urlSlug
-            );
-            
-            if (zennArticle) {
-              return {
-                ...post,
-                stats: {
-                  likes: zennArticle.liked_count,
-                  bookmarks: zennArticle.bookmarked_count
-                }
-              };
-            }
-            return post;
-          });
-          
-          setBlogPosts(updatedPosts);
-        }
-      } catch (error) {
-        console.error('Failed to fetch Zenn stats:', error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchZennStats();
-  }, []);
-
+  const [blogPosts] = useState<BlogPost[]>(INITIAL_BLOG_POSTS);
+  
   return (
     <section id="blog" className="section">
       <h2 className="section-title">Blog</h2>
@@ -121,8 +82,8 @@ const Blog: React.FC = () => {
                   ))}
                 </div>
                 <div className="blog-stats">
-                  <span className="blog-likes">❤️ {isLoading ? '...' : post.stats.likes}</span>
-                  <span className="blog-bookmarks">🔖 {isLoading ? '...' : post.stats.bookmarks}</span>
+                  <span className="blog-likes">❤️ {post.stats.likes}</span>
+                  <span className="blog-bookmarks">🔖 {post.stats.bookmarks}</span>
                 </div>
               </div>
             </div>
