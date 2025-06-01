@@ -27,11 +27,6 @@ const Hero: React.FC = () => {
         <h1>Hiroto Osaka</h1>
         <p className="hero-subtitle">{content[language].subtitle}</p>
         <p className="hero-description">{content[language].description}</p>
-        <div className="cta-buttons">
-          <a href="#projects" className="btn btn-primary">
-            {content[language].projectsButton}
-          </a>
-        </div>
       </div>
     </section>
   );

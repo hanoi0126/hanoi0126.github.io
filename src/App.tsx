@@ -2,8 +2,6 @@ import React from 'react';
 import { LanguageProvider } from './contexts/LanguageContext';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
-import About from './components/About/About';
-import Projects from './components/Projects/Projects';
 import Footer from './components/Footer/Footer';
 import './App.css';
 import Publications from './components/Publications/Publications';
@@ -16,8 +14,6 @@ const App: React.FC = () => {
         <Navbar />
         <main>
           <Hero />
-          <About />
-          <Projects />
           <Publications />
           <Blog />
         </main>
