@@ -2,31 +2,141 @@ import React from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import './Hero.css';
 
+type Education = {
+  degree: string;
+  school: string;
+  lab?: string;
+  icon: string;
+};
+
 const Hero: React.FC = () => {
   const { language } = useLanguage();
 
   const content = {
     jp: {
-      subtitle: 'AI研究者 & MLエンジニア',
-      description: '東京大学 工学系研究科にて Vision-Language Model と強化学習の研究に従事。AIの可能性を追求し、実世界の課題解決に貢献することを目指しています。',
-      projectsButton: 'プロジェクトを見る',
+      role: 'Master\'s Student & AI Engineer',
+      affiliation: 'University of Tokyo',
+      aboutTitle: 'About Me',
+      aboutDescription: (
+        <>
+          東京大学 工学系研究科 <a href="https://weblab.t.u-tokyo.ac.jp/" target="_blank" rel="noopener noreferrer">松尾・岩澤研究室</a> に所属。
+          <a href="https://neoai.jp/" target="_blank" rel="noopener noreferrer">株式会社 neoAI</a> では Solution Manager & AI Engineer として、AI 技術を活用したソリューションの提供に従事。
+        </>
+      ),
+      interestsTitle: 'Research Interests',
+      interests: [
+        'Multi-Modal Models',
+        'Vision-Language Models',
+        'Diffusion Models',
+      ],
+      educationTitle: 'Education Background',
+      education: [
+        {
+          degree: '工学系研究科',
+          school: '東京大学大学院',
+          lab: '松尾・岩澤研究室',
+          icon: '🎓'
+        },
+        {
+          degree: 'システム創成学科 知能社会システムコース',
+          school: '東京大学',
+          lab: '松尾・岩澤研究室',
+          icon: '🎓'
+        }
+      ] as Education[]
     },
     en: {
-      subtitle: 'AI Researcher & ML Engineer',
-      description: 'Engaged in research on Vision-Language Models and Reinforcement Learning at the University of Tokyo Graduate School of Engineering. Pursuing the potential of AI and aiming to contribute to solving real-world challenges.',
-      projectsButton: 'View Projects',
+      role: 'Master\'s Student & AI Engineer',
+      affiliation: 'University of Tokyo',
+      aboutTitle: 'About Me',
+      aboutDescription: (
+        <>
+          Member of the <a href="https://weblab.t.u-tokyo.ac.jp/" target="_blank" rel="noopener noreferrer">Matsuo-Iwasawa Lab</a> at the Graduate School of Engineering, The University of Tokyo. 
+          At <a href="https://neoai.jp/" target="_blank" rel="noopener noreferrer">neoAI Inc.</a>, serves as Solution Manager & AI Engineer, focusing on developing and delivering AI technology-based solutions.
+        </>
+      ),
+      interestsTitle: 'Research Interests',
+      interests: [
+        'Multi-Modal Models',
+        'Vision-Language Models',
+        'Diffusion Models',
+      ],
+      educationTitle: 'Education Background',
+      education: [
+        {
+          degree: 'Graduate School of Engineering',
+          school: 'University of Tokyo',
+          lab: 'Matsuo-Iwasawa Lab',
+          icon: '🎓'
+        },
+        {
+          degree: 'Systems Innovation (PSI)',
+          school: 'University of Tokyo',
+          lab: 'Matsuo-Iwasawa Lab',
+          icon: '🎓'
+        }
+      ] as Education[]
     }
   };
 
   return (
     <section id="home" className="hero">
-      <div className="hero-content">
-        <div className="hero-image">
-          <img src="/face.jpg" alt="Hiroto Osaka" />
+      <div className="hero-container">
+        <div className="hero-left">
+          <div className="profile-image">
+            <img src="/face.jpg" alt="Hiroto Osaka" />
+          </div>
+          <h1 className="profile-name">Hiroto Osaka</h1>
+          <p className="profile-role">{content[language].role}</p>
+          <p className="profile-affiliation">{content[language].affiliation}</p>
+          
+          <div className="social-links">
+            <a href="https://github.com/hanoi0126" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <img src="/icons/github.svg" alt="GitHub" />
+            </a>
+            <a href="https://twitter.com/hanoi0712" target="_blank" rel="noopener noreferrer" aria-label="X">
+              <img src="/icons/x.svg" alt="X" />
+            </a>
+            <a href="https://www.linkedin.com/in/hiroto-osaka-7930562b1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <img src="/icons/linkedin.svg" alt="LinkedIn" />
+            </a>
+            <a href="https://zenn.dev/hiroto0126" target="_blank" rel="noopener noreferrer" aria-label="Zenn">
+              <img src="/icons/zenn.svg" alt="Zenn" />
+            </a>
+          </div>
         </div>
-        <h1>Hiroto Osaka</h1>
-        <p className="hero-subtitle">{content[language].subtitle}</p>
-        <p className="hero-description">{content[language].description}</p>
+
+        <div className="hero-right">
+          <div className="about-section">
+            <h2>{content[language].aboutTitle}</h2>
+            <div className="about-description">{content[language].aboutDescription}</div>
+          </div>
+
+          <div className="info-sections">
+            <div className="interests-section">
+              <h3>{content[language].interestsTitle}</h3>
+              <ul>
+                {content[language].interests.map((interest, index) => (
+                  <li key={index}>{interest}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="education-section">
+              <h3>{content[language].educationTitle}</h3>
+              {content[language].education.map((edu, index) => (
+                <div key={index} className="education-item">
+                  <span className="education-icon">{edu.icon}</span>
+                  <div>
+                    <p className="education-degree">{edu.degree}</p>
+                    <p className="education-school">{edu.school}</p>
+                    {edu.lab && <p className="education-lab">{edu.lab}</p>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
