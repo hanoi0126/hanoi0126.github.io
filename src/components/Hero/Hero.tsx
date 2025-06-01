@@ -51,7 +51,7 @@ const Hero: React.FC = () => {
       aboutTitle: 'About Me',
       aboutDescription: (
         <>
-          Member of the <a href="https://weblab.t.u-tokyo.ac.jp/" target="_blank" rel="noopener noreferrer">Matsuo-Iwasawa Lab</a> at the Graduate School of Engineering, The University of Tokyo. 
+          Member of the <a href="https://weblab.t.u-tokyo.ac.jp/en/" target="_blank" rel="noopener noreferrer">Matsuo-Iwasawa Lab</a> at the Graduate School of Engineering, The University of Tokyo. 
           At <a href="https://neoai.jp/" target="_blank" rel="noopener noreferrer">neoAI Inc.</a>, serves as Solution Manager & AI Engineer, focusing on developing and delivering AI technology-based solutions.
         </>
       ),
