@@ -22,12 +22,12 @@ const publications: Publication[] = [
     type: 'domestic',
     title: {
       jp: 'パーソナライズ画像生成における参照画像の複製効果の定量的評価と改善',
-      en: 'Quantitative Evaluation and Improvement of Reference Image Duplication Effects in Personalized Image Generation'
+      en: 'Improving Reference Image Replication for Tuning-Free Personalized Image Generation'
     },
     authors: ['大坂 洋豊', '鈴木 雅大', '松尾 豊'],
     conference: {
       jp: '2025年度人工知能学会全国大会',
-      en: 'Annual Conference of the Japanese Society for Artificial Intelligence (JSAI) 2025'
+      en: 'The Japanese Society for Artificial Intelligence (JSAI) 2025'
     },
     year: '2025',
     keywords: {
@@ -75,7 +75,7 @@ const Publications: React.FC = () => {
 
   return (
     <section id="publications" className="section">
-      <h2 className="section-title">{language === 'jp' ? '研究業績' : 'Publications'}</h2>
+      <h2 className="section-title">{language === 'jp' ? 'Publications' : 'Publications'}</h2>
       
       <div className="publication-categories">
         <button 

@@ -18,9 +18,6 @@ const Footer: React.FC = () => {
     <footer className="footer">
       <div className="footer-content">
         <div className="social-links">
-          <a href="mailto:hiroto.osaka@weblab.t.u-tokyo.ac.jp" className="social-link" aria-label="Email">
-            <img src="/icons/email.svg" alt="Email" className="social-icon" />
-          </a>
           <a href="https://github.com/hanoi0126" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="GitHub">
             <img src="/icons/github.svg" alt="GitHub" className="social-icon" />
           </a>
