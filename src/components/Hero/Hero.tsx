@@ -6,7 +6,7 @@ type Education = {
   degree: string;
   school: string;
   lab?: string;
-  icon: string;
+  period: string;
 };
 
 const Hero: React.FC = () => {
@@ -25,23 +25,23 @@ const Hero: React.FC = () => {
       ),
       interestsTitle: 'Research Interests',
       interests: [
-        'Multi-Modal Models',
-        'Vision-Language Models',
-        'Diffusion Models',
+        'マルチモーダルモデル（Multi-Modal）',
+        'ビジョン言語モデル（VLMs）',
+        '拡散モデル（Diffusion Models）',
       ],
       educationTitle: 'Education Background',
       education: [
         {
-          degree: '工学系研究科',
+          degree: '工学系研究科 技術経営戦略学専攻',
           school: '東京大学大学院',
           lab: '松尾・岩澤研究室',
-          icon: '🎓'
+          period: '2025.04 - Now'
         },
         {
           degree: 'システム創成学科 知能社会システムコース',
           school: '東京大学',
           lab: '松尾・岩澤研究室',
-          icon: '🎓'
+          period: '2021.04 - 2025.03'
         }
       ] as Education[]
     },
@@ -67,13 +67,13 @@ const Hero: React.FC = () => {
           degree: 'Graduate School of Engineering',
           school: 'University of Tokyo',
           lab: 'Matsuo-Iwasawa Lab',
-          icon: '🎓'
+          period: '2025.04 - Now'
         },
         {
           degree: 'Systems Innovation (PSI)',
           school: 'University of Tokyo',
           lab: 'Matsuo-Iwasawa Lab',
-          icon: '🎓'
+          period: '2021.04 - 2025.03'
         }
       ] as Education[]
     }
@@ -124,16 +124,19 @@ const Hero: React.FC = () => {
 
             <div className="education-section">
               <h3>{content[language].educationTitle}</h3>
-              {content[language].education.map((edu, index) => (
-                <div key={index} className="education-item">
-                  <span className="education-icon">{edu.icon}</span>
-                  <div>
-                    <p className="education-degree">{edu.degree}</p>
-                    <p className="education-school">{edu.school}</p>
-                    {edu.lab && <p className="education-lab">{edu.lab}</p>}
+              <div className="education-timeline">
+                {content[language].education.map((edu, index) => (
+                  <div key={index} className="education-item">
+                    <div className="timeline-marker"></div>
+                    <div className="education-content">
+                      <p className="education-degree">{edu.degree}</p>
+                      <p className="education-school">{edu.school}</p>
+                      {edu.lab && <p className="education-lab">{edu.lab}</p>}
+                      <p className="education-period">{edu.period}</p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </div>

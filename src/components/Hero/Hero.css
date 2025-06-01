@@ -184,16 +184,52 @@
   font-size: 1.2rem;
 }
 
-.education-item {
-  display: flex;
-  align-items: start;
-  gap: 1rem;
-  margin-bottom: 1rem;
+.education-timeline {
+  position: relative;
+  padding-left: 2rem;
 }
 
-.education-icon {
-  font-size: 1.5rem;
-  line-height: 1;
+.education-item {
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+
+.education-item:last-child {
+  padding-bottom: 0;
+}
+
+/* タイムラインの線 */
+.education-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: -1.45rem;
+  top: 1rem;
+  width: 2px;
+  height: calc(100% - 0.5rem);
+  background: var(--border);
+}
+
+/* タイムラインの丸 */
+.timeline-marker {
+  position: absolute;
+  left: -1.75rem;
+  top: 0.25rem;
+  width: 12px;
+  height: 12px;
+  background: var(--bg-primary);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+/* 最初の要素のマーカーをアクティブに */
+.education-item:first-child .timeline-marker {
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+
+.education-content {
+  margin-left: 0;
 }
 
 .education-degree {
@@ -211,6 +247,14 @@
   color: var(--accent);
   font-size: 0.9rem;
   margin-top: 0.2rem;
+}
+
+.education-period {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+  opacity: 0.8;
+  font-weight: 500;
 }
 
 /* Animations */
