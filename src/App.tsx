@@ -6,20 +6,23 @@ import Footer from './components/Footer/Footer';
 import './App.css';
 import Publications from './components/Publications/Publications';
 import Blog from './components/Blog/Blog';
+import { ContentProvider } from './contexts/ContentContext';
 
 const App: React.FC = () => {
   return (
-    <LanguageProvider>
-      <div className="app">
-        <Navbar />
-        <main>
-          <Hero />
-          <Publications />
-          <Blog />
-        </main>
-        <Footer />
-      </div>
-    </LanguageProvider>
+    <ContentProvider>
+      <LanguageProvider>
+        <div className="app">
+          <Navbar />
+          <main>
+            <Hero />
+            <Publications />
+            <Blog />
+          </main>
+          <Footer />
+        </div>
+      </LanguageProvider>
+    </ContentProvider>
   );
 };
 

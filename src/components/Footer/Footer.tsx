@@ -1,18 +1,13 @@
 import React from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import './Footer.css';
+import { useContent } from '../../contexts/ContentContext';
 
 const Footer: React.FC = () => {
   const { language } = useLanguage();
+  const { content, isLoading } = useContent();
 
-  const content = {
-    jp: {
-      copyright: '© 2025 Hiroto Osaka. All rights reserved.'
-    },
-    en: {
-      copyright: '© 2025 Hiroto Osaka. All rights reserved.'
-    }
-  };
+  if (isLoading || !content) return null;
 
   return (
     <footer className="footer">
@@ -34,7 +29,7 @@ const Footer: React.FC = () => {
       </div>
 
       <div className="footer-bottom">
-        <p>{content[language].copyright}</p>
+        <p>{content.footer[language].copyright}</p>
       </div>
     </footer>
   );

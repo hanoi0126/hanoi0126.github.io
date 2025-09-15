@@ -1,47 +1,19 @@
 import React, { useState } from 'react';
 import './Publications.css';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { useContent } from '../../contexts/ContentContext';
 
 type PublicationType = 'international' | 'domestic' | 'journal';
 type Language = 'jp' | 'en';
 
-interface Publication {
-  id: string;
-  type: PublicationType;
-  title: Record<Language, string>;
-  authors: string[];
-  conference: Record<Language, string>;
-  year: string;
-  keywords: Record<Language, string[]>;
-  isNew?: boolean;
-}
-
-const publications: Publication[] = [
-  {
-    id: '1',
-    type: 'domestic',
-    title: {
-      jp: 'パーソナライズ画像生成における参照画像の複製効果の定量的評価と改善',
-      en: 'Improving Reference Image Replication for Tuning-Free Personalized Image Generation'
-    },
-    authors: ['大坂 洋豊', '鈴木 雅大', '松尾 豊'],
-    conference: {
-      jp: '2025年度人工知能学会全国大会',
-      en: 'The Japanese Society for Artificial Intelligence (JSAI) 2025'
-    },
-    year: '2025',
-    keywords: {
-      jp: ['拡散モデル', 'パーソナライズ画像生成'],
-      en: ['Diffusion Models', 'Personalized Image Generation']
-    },
-    isNew: true
-  }
-];
-
 const Publications: React.FC = () => {
   const [category, setCategory] = useState<'all' | PublicationType>('all');
   const { language } = useLanguage();
+  const { content, isLoading } = useContent();
 
+  if (isLoading || !content) return null;
+
+  const publications = content.publications.list;
   const filteredPublications = category === 'all'
     ? publications
     : publications.filter(pub => pub.type === category);
@@ -51,27 +23,16 @@ const Publications: React.FC = () => {
       international: 'international-tag',
       domestic: 'domestic-tag',
       journal: 'journal-tag'
-    };
+    } as const;
     return tags[type];
   };
 
   const getCategoryText = (type: PublicationType): string => {
-    const texts: Record<PublicationType, Record<Language, string>> = {
-      international: {
-        jp: '国際会議',
-        en: 'International'
-      },
-      domestic: {
-        jp: '国内会議',
-        en: 'Domestic'
-      },
-      journal: {
-        jp: 'ジャーナル',
-        en: 'Journal'
-      }
-    };
-    return texts[type][language];
+    const texts = content.publications.categories as Record<Language, Record<PublicationType | 'all', string>>;
+    return texts[language][type];
   };
+
+  const allText = content.publications.categories[language].all;
 
   return (
     <section id="publications" className="section">
@@ -82,7 +43,7 @@ const Publications: React.FC = () => {
           className={`category-btn ${category === 'all' ? 'active' : ''}`}
           onClick={() => setCategory('all')}
         >
-          {language === 'jp' ? '全ての業績' : 'All Publications'}
+          {allText}
         </button>
         <button 
           className={`category-btn ${category === 'international' ? 'active' : ''}`}
