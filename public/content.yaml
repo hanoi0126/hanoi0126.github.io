@@ -1,0 +1,123 @@
+languages:
+  - en
+  - jp
+
+navbar:
+  en:
+    brand: "Hiroto Osaka"
+    links:
+      - id: home
+        label: "Home"
+      - id: publications
+        label: "Publications"
+      - id: blog
+        label: "Blog"
+  jp:
+    brand: "Hiroto Osaka"
+    links:
+      - id: home
+        label: "Home"
+      - id: publications
+        label: "Publications"
+      - id: blog
+        label: "Blog"
+
+hero:
+  en:
+    name: "Hiroto Osaka"
+    role: "Master's Student & AI Engineer"
+    affiliation: "University of Tokyo"
+    aboutTitle: "About Me"
+    aboutDescriptionHtml: |
+      Member of the <a href="https://weblab.t.u-tokyo.ac.jp/en/" target="_blank" rel="noopener noreferrer">Matsuo-Iwasawa Lab</a> at the Graduate School of Engineering, The University of Tokyo. At <a href="https://neoai.jp/" target="_blank" rel="noopener noreferrer">neoAI Inc.</a>, serves as Solution Manager & AI Engineer, focusing on developing and delivering AI technology-based solutions.
+    interestsTitle: "Research Interests"
+    interests:
+      - "Multi-Modal Models"
+      - "Vision-Language Models"
+      - "Diffusion Models"
+    educationTitle: "Education Background"
+    education:
+      - degree: "Graduate School of Engineering"
+        school: "University of Tokyo"
+        lab: "Matsuo-Iwasawa Lab"
+        period: "2025.04 - Now"
+      - degree: "Systems Innovation (PSI)"
+        school: "University of Tokyo"
+        lab: "Matsuo-Iwasawa Lab"
+        period: "2021.04 - 2025.03"
+  jp:
+    name: "Hiroto Osaka"
+    role: "Master's Student & AI Engineer"
+    affiliation: "University of Tokyo"
+    aboutTitle: "About Me"
+    aboutDescriptionHtml: |
+      東京大学 工学系研究科 <a href="https://weblab.t.u-tokyo.ac.jp/" target="_blank" rel="noopener noreferrer">松尾・岩澤研究室</a> に所属。<a href="https://neoai.jp/" target="_blank" rel="noopener noreferrer">株式会社 neoAI</a> では Solution Manager & AI Engineer として、AI 技術を活用したソリューションの提供に従事。
+    interestsTitle: "Research Interests"
+    interests:
+      - "マルチモーダルモデル（Multi-Modal）"
+      - "ビジョン言語モデル（VLMs）"
+      - "拡散モデル（Diffusion Models）"
+    educationTitle: "Education Background"
+    education:
+      - degree: "工学系研究科 技術経営戦略学専攻"
+        school: "東京大学大学院"
+        lab: "松尾・岩澤研究室"
+        period: "2025.04 - Now"
+      - degree: "システム創成学科 知能社会システムコース"
+        school: "東京大学"
+        lab: "松尾・岩澤研究室"
+        period: "2021.04 - 2025.03"
+
+publications:
+  categories:
+    en:
+      international: "International"
+      domestic: "Domestic"
+      journal: "Journal"
+      all: "All Publications"
+    jp:
+      international: "国際会議"
+      domestic: "国内会議"
+      journal: "ジャーナル"
+      all: "全ての業績"
+  list:
+    - id: "1"
+      type: "domestic"
+      title:
+        en: "Improving Reference Image Replication for Tuning-Free Personalized Image Generation"
+        jp: "パーソナライズ画像生成における参照画像の複製効果の定量的評価と改善"
+      authors:
+        - "大坂 洋豊"
+        - "鈴木 雅大"
+        - "松尾 豊"
+      conference:
+        en: "The Japanese Society for Artificial Intelligence (JSAI) 2025"
+        jp: "2025年度人工知能学会全国大会"
+      year: "2025"
+      keywords:
+        en: ["Diffusion Models", "Personalized Image Generation"]
+        jp: ["拡散モデル", "パーソナライズ画像生成"]
+      isNew: true
+
+blog:
+  title:
+    en: "Blog"
+    jp: "Blog"
+  list:
+    - id: "1"
+      category: "tech"
+      title: "LLM x Slack x Notion で論文インプットを効率化し、社内ナレッジ蓄積もできるようにした話"
+      excerpt: "AWS LambdaとSlack API、Notion APIを組み合わせて、論文の要約と知識共有を自動化するシステムを構築。社内の情報共有とナレッジ蓄積を効率化した実践事例を紹介。"
+      date: "2025.03.22"
+      icon: "🤖"
+      tags: ["AWS", "Slackbot", "LLM", "OpenAI API"]
+      url: "https://zenn.dev/neoai/articles/768b65f5655171"
+      stats:
+        likes: 115
+        bookmarks: 55
+
+footer:
+  en:
+    copyright: "© 2025 Hiroto Osaka. All rights reserved."
+  jp:
+    copyright: "© 2025 Hiroto Osaka. All rights reserved."
