@@ -23,6 +23,27 @@ navbar:
         label: "Blog"
 
 hero:
+  socialLinks:
+    - id: "github"
+      url: "https://github.com/hanoi0126"
+      icon: "/icons/github.svg"
+      label: "GitHub"
+    - id: "x"
+      url: "https://twitter.com/hanoi0712"
+      icon: "/icons/x.svg"
+      label: "X"
+    - id: "linkedin"
+      url: "https://www.linkedin.com/in/hiroto-osaka-7930562b1/"
+      icon: "/icons/linkedin.svg"
+      label: "LinkedIn"
+    - id: "google-scholar"
+      url: "https://scholar.google.co.jp/citations?user=_-G14LAAAAAJ"
+      icon: "/icons/google-scholar.svg"
+      label: "Google Scholar"
+    - id: "zenn"
+      url: "https://zenn.dev/hiroto0126"
+      icon: "/icons/zenn.svg"
+      label: "Zenn"
   en:
     name: "Hiroto Osaka"
     role: "Master's Student & AI Engineer"
@@ -35,29 +56,31 @@ hero:
       - "Multi-Modal Models"
       - "Vision-Language Models"
       - "Diffusion Models"
-    educationTitle: "Education Background"
+    educationTitle: "Education"
     education:
-      - degree: "Graduate School of Engineering"
+      - degree: "Technology Management for Innovation (TMI)"
         school: "University of Tokyo"
         lab: "Matsuo-Iwasawa Lab"
         period: "2025.04 - Now"
-      - degree: "Systems Innovation (PSI)"
+      - degree: "Program for Social Innovation (PSI)"
         school: "University of Tokyo"
         lab: "Matsuo-Iwasawa Lab"
         period: "2021.04 - 2025.03"
+      - degree: "Sendai Second High School"
+        period: "2018.04 - 2021.03"
   jp:
     name: "Hiroto Osaka"
     role: "Master's Student & AI Engineer"
     affiliation: "University of Tokyo"
     aboutTitle: "About Me"
     aboutDescriptionHtml: |
-      東京大学 工学系研究科 <a href="https://weblab.t.u-tokyo.ac.jp/" target="_blank" rel="noopener noreferrer">松尾・岩澤研究室</a> に所属。<a href="https://neoai.jp/" target="_blank" rel="noopener noreferrer">株式会社 neoAI</a> では Solution Manager & AI Engineer として、AI 技術を活用したソリューションの提供に従事。
+      東京大学 工学系研究科 <a href="https://weblab.t.u-tokyo.ac.jp/" target="_blank" rel="noopener noreferrer">松尾・岩澤研究室</a> に所属。<a href="https://neoai.jp/" target="_blank" rel="noopener noreferrer">株式会社 neoAI</a> では neoAI Enterprise の部長として、AI 技術を活用したソリューションの提供に従事。
     interestsTitle: "Research Interests"
     interests:
+      - "人工知能（Artificial Intelligence）"
+      - "深層学習（Deep Learning）"
       - "マルチモーダルモデル（Multi-Modal）"
-      - "ビジョン言語モデル（VLMs）"
-      - "拡散モデル（Diffusion Models）"
-    educationTitle: "Education Background"
+    educationTitle: "Education"
     education:
       - degree: "工学系研究科 技術経営戦略学専攻"
         school: "東京大学大学院"
@@ -67,6 +90,8 @@ hero:
         school: "東京大学"
         lab: "松尾・岩澤研究室"
         period: "2021.04 - 2025.03"
+      - degree: "宮城県立仙台第二高等学校"
+        period: "2018.04 - 2021.03"
 
 publications:
   categories:
@@ -78,7 +103,7 @@ publications:
     jp:
       international: "国際会議"
       domestic: "国内会議"
-      journal: "ジャーナル"
+      journal: "論文誌"
       all: "全ての業績"
   list:
     - id: "1"
@@ -97,7 +122,34 @@ publications:
       keywords:
         en: ["Diffusion Models", "Personalized Image Generation"]
         jp: ["拡散モデル", "パーソナライズ画像生成"]
+      isNew: false
+      links:
+        - label: "Paper"
+          url: "https://doi.org/10.11517/pjsai.JSAI2025.0_4N2GS704"
+    - id: "2"
+      type: "journal"
+      title:
+        en: "Improving Reference Image Replication for Tuning-Free Personalized Image Generation"
+        jp: "パーソナライズ画像生成における参照画像の複製効果の定量的評価と改善"
+      authors:
+        - "大坂 洋豊"
+        - "鈴木 雅大"
+        - "松尾 豊"
+      conference:
+        en: "Information Processing Society of Japan (IPSJ) 2026"
+        jp: "情報処理学会論文誌 2026年1月号"
+      year: "2026"
+      keywords:
+        en: ["Diffusion Models", "Personalized Image Generation"]
+        jp: ["拡散モデル", "パーソナライズ画像生成"]
       isNew: true
+      links:
+        - label: "Paper"
+          url: "https://example.com/paper2.pdf"
+        - label: "Code"
+          url: "https://github.com/example/repo"
+        - label: "Announcement"
+          url: "https://weblab.t.u-tokyo.ac.jp/news/20251008/"
 
 blog:
   title:
