@@ -13,7 +13,10 @@ const Publications: React.FC = () => {
 
   if (isLoading || !content) return null;
 
-  const publications = content.publications.list;
+  // Sort by ID descending (newest first)
+  const publications = [...content.publications.list].sort((a, b) => 
+    parseInt(b.id) - parseInt(a.id)
+  );
   const filteredPublications = category === 'all'
     ? publications
     : publications.filter(pub => pub.type === category);
@@ -93,6 +96,21 @@ const Publications: React.FC = () => {
                   ))}
                 </div>
               </div>
+              {pub.links && pub.links.length > 0 && (
+                <div className="publication-links">
+                  {pub.links.map((link, index) => (
+                    <a
+                      key={index}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="pub-link"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </article>
         ))}

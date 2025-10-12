@@ -13,18 +13,18 @@ const Footer: React.FC = () => {
     <footer className="footer">
       <div className="footer-content">
         <div className="social-links">
-          <a href="https://github.com/hanoi0126" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="GitHub">
-            <img src="/icons/github.svg" alt="GitHub" className="social-icon" />
-          </a>
-          <a href="https://twitter.com/hanoi0712" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="X (Twitter)">
-            <img src="/icons/x.svg" alt="X (Twitter)" className="social-icon" />
-          </a>
-          <a href="https://www.linkedin.com/in/hiroto-osaka-7930562b1/" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="LinkedIn">
-            <img src="/icons/linkedin.svg" alt="LinkedIn" className="social-icon" />
-          </a>
-          <a href="https://zenn.dev/hiroto0126" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Zenn">
-            <img src="/icons/zenn.svg" alt="Zenn" className="social-icon" />
-          </a>
+          {content.hero.socialLinks.map((link) => (
+            <a
+              key={link.id}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="social-link"
+              aria-label={link.label}
+            >
+              <img src={link.icon} alt={link.label} className="social-icon" />
+            </a>
+          ))}
         </div>
       </div>
 

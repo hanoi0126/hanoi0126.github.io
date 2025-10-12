@@ -1,41 +1,16 @@
-import React, { useState } from 'react';
+import React from 'react';
 import './Blog.css';
-
-
-interface BlogPost {
-  id: string;
-  category: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  icon: string;
-  tags: string[];
-  url: string;
-  stats: {
-    likes: number;
-    bookmarks: number;
-  };
-}
-
-const INITIAL_BLOG_POSTS: BlogPost[] = [
-  {
-    id: '1',
-    category: 'tech',
-    title: 'LLM x Slack x Notion で論文インプットを効率化し、社内ナレッジ蓄積もできるようにした話',
-    excerpt: 'AWS LambdaとSlack API、Notion APIを組み合わせて、論文の要約と知識共有を自動化するシステムを構築。社内の情報共有とナレッジ蓄積を効率化した実践事例を紹介。',
-    date: '2025.03.22',
-    icon: '🤖',
-    tags: ['AWS', 'Slackbot', 'LLM', 'OpenAI API'],
-    url: 'https://zenn.dev/neoai/articles/768b65f5655171',
-    stats: {
-      likes: 115,
-      bookmarks: 55
-    }
-  }
-];
+import { useContent } from '../../contexts/ContentContext';
 
 const Blog: React.FC = () => {
-  const [blogPosts] = useState<BlogPost[]>(INITIAL_BLOG_POSTS);
+  const { content, isLoading } = useContent();
+
+  if (isLoading || !content) return null;
+
+  // Sort by ID descending (newest first)
+  const blogPosts = [...content.blog.list].sort((a, b) => 
+    parseInt(b.id) - parseInt(a.id)
+  );
   
   return (
     <section id="blog" className="section">

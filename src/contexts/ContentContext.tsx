@@ -13,7 +13,9 @@ export interface AppContent {
 		brand: string;
 		links: { id: string; label: string }[];
 	}>;
-	hero: Record<SupportedLanguage, {
+	hero: {
+		socialLinks: Array<{ id: string; url: string; icon: string; label: string }>;
+	} & Record<SupportedLanguage, {
 		name: string;
 		role: string;
 		affiliation: string;
@@ -40,6 +42,7 @@ export interface AppContent {
 			year: string;
 			keywords: Record<SupportedLanguage, string[]>;
 			isNew?: boolean;
+			links?: Array<{ label: string; url: string }>;
 		}>;
 	};
 	blog: {
