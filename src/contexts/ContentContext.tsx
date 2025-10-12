@@ -45,6 +45,21 @@ export interface AppContent {
 			links?: Array<{ label: string; url: string }>;
 		}>;
 	};
+	teaching: Record<SupportedLanguage, {
+		title: string;
+		courses: Array<{
+			title: string;
+			organization?: string;
+			period?: string;
+			role?: string;
+			status?: string;
+			statusLabel?: string;
+			description?: string;
+			topics?: string[];
+			highlights?: string[];
+			links?: Array<{ label: string; url: string }>;
+		}>;
+	}>;
 	blog: {
 		title: Record<SupportedLanguage, string>;
 		list: Array<{
