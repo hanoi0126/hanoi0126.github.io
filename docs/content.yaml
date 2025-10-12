@@ -169,7 +169,7 @@ teaching:
     courses:
       - title: "深層生成モデル（Deep Learning 応用講座）"
         organization: "東京大学 松尾・岩澤研究室"
-        period: "2025 Summer, 2025　Spring, 2024　Summer"
+        period: "2025 Summer, 2025 Spring, 2024 Summer"
         role: "演習講師"
         status: "ongoing"
         statusLabel: "開講中"
