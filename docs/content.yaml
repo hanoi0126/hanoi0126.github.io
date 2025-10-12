@@ -10,6 +10,8 @@ navbar:
         label: "Home"
       - id: publications
         label: "Publications"
+      - id: teaching
+        label: "Teaching"
       - id: blog
         label: "Blog"
   jp:
@@ -19,6 +21,8 @@ navbar:
         label: "Home"
       - id: publications
         label: "Publications"
+      - id: teaching
+        label: "Teaching"
       - id: blog
         label: "Blog"
 
@@ -144,12 +148,34 @@ publications:
         jp: ["拡散モデル", "パーソナライズ画像生成"]
       isNew: true
       links:
-        - label: "Paper"
-          url: "https://example.com/paper2.pdf"
-        - label: "Code"
-          url: "https://github.com/example/repo"
         - label: "Announcement"
           url: "https://weblab.t.u-tokyo.ac.jp/news/20251008/"
+
+teaching:
+  en:
+    title: "Teaching"
+    courses:
+      - title: "Deep Generative Model"
+        organization: "The University of Tokyo, Matsuo-Iwasawa Lab"
+        period: "2025 Summer, 2025 Spring, 2024 Summer"
+        role: "Exercise Instructor"
+        status: "ongoing"
+        statusLabel: "Ongoing"
+        links:
+          - label: "Course Website"
+            url: "https://weblab.t.u-tokyo.ac.jp/lecture/course-list/deep-generative-model/"
+  jp:
+    title: "Teaching"
+    courses:
+      - title: "深層生成モデル（Deep Learning 応用講座）"
+        organization: "東京大学 松尾・岩澤研究室"
+        period: "2025 Summer, 2025　Spring, 2024　Summer"
+        role: "演習講師"
+        status: "ongoing"
+        statusLabel: "開講中"
+        links:
+          - label: "講座詳細"
+            url: "https://weblab.t.u-tokyo.ac.jp/lecture/course-list/deep-generative-model/"
 
 blog:
   title:
