@@ -1,9 +1,8 @@
 .hero {
-  min-height: 100vh;
   display: flex;
-  align-items: center;
-  padding: 80px 2rem 2rem;
-  background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.1) 0%, transparent 70%);
+  align-items: flex-start;
+  padding: 120px 2rem 3rem;
+  background: radial-gradient(ellipse at center, rgba(30, 58, 95, 0.05) 0%, transparent 70%);
 }
 
 .hero-container {
@@ -19,8 +18,7 @@
 /* Left Side - Profile */
 .hero-left {
   text-align: center;
-  position: sticky;
-  top: 100px;
+  align-self: start;
 }
 
 .profile-image {
@@ -30,7 +28,7 @@
   border-radius: 50%;
   overflow: hidden;
   border: 3px solid var(--accent);
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+  box-shadow: 0 0 20px rgba(30, 58, 95, 0.2);
 }
 
 .profile-image img {
@@ -89,18 +87,23 @@
 .social-links a:hover {
   background: var(--primary);
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 5px 15px rgba(30, 58, 95, 0.3);
+}
+
+.social-links a:hover img {
+  filter: brightness(0) invert(1);
 }
 
 .social-links img {
   width: 18px;
   height: 18px;
-  filter: brightness(0) invert(1);
+  filter: brightness(0.3);
+  transition: filter 0.3s ease;
 }
 
 /* Right Side - Content */
 .hero-right {
-  padding-top: 2rem;
+  padding-top: 0;
 }
 
 .about-section {
@@ -225,7 +228,7 @@
 /* 最初の要素のマーカーをアクティブに */
 .education-item:first-child .timeline-marker {
   background: var(--accent);
-  box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+  box-shadow: 0 0 10px rgba(30, 58, 95, 0.3);
 }
 
 .education-content {

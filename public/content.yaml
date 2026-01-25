@@ -157,7 +157,7 @@ teaching:
     courses:
       - title: "Deep Generative Model"
         organization: "The University of Tokyo, Matsuo-Iwasawa Lab"
-        period: "2025 Summer, 2025 Spring, 2024 Summer"
+        period: "2026 Spring, 2025 Summer, 2025 Spring, 2024 Summer"
         role: "Exercise Instructor"
         status: "ongoing"
         statusLabel: "Ongoing"
@@ -169,7 +169,7 @@ teaching:
     courses:
       - title: "深層生成モデル（Deep Learning 応用講座）"
         organization: "東京大学 松尾・岩澤研究室"
-        period: "2025 Summer, 2025 Spring, 2024 Summer"
+        period: "2026 Spring, 2025 Summer, 2025 Spring, 2024 Summer"
         role: "演習講師"
         status: "ongoing"
         statusLabel: "開講中"
@@ -191,11 +191,22 @@ blog:
       tags: ["AWS", "Slackbot", "LLM", "OpenAI API"]
       url: "https://zenn.dev/neoai/articles/768b65f5655171"
       stats:
-        likes: 115
+        likes: 123
         bookmarks: 55
+    - id: "2"
+      category: "tech"
+      title: "スマホ1タップで作業時間を記録！Notion ×Vercel ×Claude Code で作った時間管理システム"
+      excerpt: "WristOffアプリとNotion API、Vercelを組み合わせて、スマホから1タップで研究時間を記録できるシステムを開発。Claude Codeで1.5時間で実装し、運用コスト0円で時間管理を可視化。"
+      date: "2026.01.13"
+      icon: "⏱️"
+      tags: ["TypeScript", "Vercel", "Notion", "Claude Code"]
+      url: "https://zenn.dev/hiroto0126/articles/f19adaf776aa16"
+      stats:
+        likes: 26
+        bookmarks: 7
 
 footer:
   en:
-    copyright: "© 2025 Hiroto Osaka. All rights reserved."
+    copyright: "© 2026 Hiroto Osaka. All rights reserved."
   jp:
-    copyright: "© 2025 Hiroto Osaka. All rights reserved."
+    copyright: "© 2026 Hiroto Osaka. All rights reserved."

@@ -12,8 +12,8 @@
 }
 
 .teaching-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 30px;
   transition: all 0.3s ease;
@@ -28,16 +28,16 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  background: var(--gradient);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
 
 .teaching-card:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--accent);
+  background: var(--bg-secondary);
   transform: translateY(-2px);
-  box-shadow: 0 10px 40px rgba(102, 126, 234, 0.15);
+  box-shadow: 0 10px 40px rgba(30, 58, 95, 0.15);
 }
 
 .teaching-card:hover::before {
@@ -56,7 +56,7 @@
 .teaching-course-title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--text-primary);
   margin: 0;
   line-height: 1.3;
   flex: 1;
@@ -73,14 +73,14 @@
 }
 
 .teaching-status-badge.ongoing {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: #fff;
+  background: var(--gradient);
+  color: white;
 }
 
 .teaching-status-badge.completed {
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
 }
 
 .teaching-course-info {
@@ -89,27 +89,27 @@
   gap: 8px;
   margin-bottom: 20px;
   padding: 15px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--bg-secondary);
   border-radius: 10px;
-  border-left: 3px solid rgba(102, 126, 234, 0.5);
+  border-left: 3px solid var(--accent);
 }
 
 .teaching-organization {
   font-size: 1rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--text-primary);
   margin: 0;
 }
 
 .teaching-period {
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--text-secondary);
   margin: 0;
 }
 
 .teaching-role {
   font-size: 0.9rem;
-  color: rgba(102, 126, 234, 0.9);
+  color: var(--accent);
   margin: 0;
   font-weight: 500;
 }
@@ -117,7 +117,7 @@
 .teaching-description {
   font-size: 1rem;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-secondary);
   margin-bottom: 20px;
 }
 
@@ -128,7 +128,7 @@
 .teaching-topics-title {
   font-size: 0.95rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--text-primary);
   margin-bottom: 12px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -145,17 +145,17 @@
 
 .teaching-topic-item {
   padding: 6px 14px;
-  background: rgba(102, 126, 234, 0.15);
-  border: 1px solid rgba(102, 126, 234, 0.3);
+  background: rgba(30, 58, 95, 0.1);
+  border: 1px solid rgba(30, 58, 95, 0.2);
   border-radius: 20px;
   font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-primary);
   transition: all 0.2s ease;
 }
 
 .teaching-topic-item:hover {
-  background: rgba(102, 126, 234, 0.25);
-  border-color: rgba(102, 126, 234, 0.5);
+  background: rgba(30, 58, 95, 0.2);
+  border-color: var(--accent);
 }
 
 .teaching-highlights {
@@ -170,19 +170,19 @@
   align-items: center;
   gap: 10px;
   font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-secondary);
 }
 
 .highlight-icon {
   flex-shrink: 0;
   width: 20px;
   height: 20px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--gradient);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  color: white;
   font-size: 0.75rem;
   font-weight: bold;
 }
@@ -197,13 +197,13 @@
   gap: 12px;
   margin-top: 20px;
   padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--border);
 }
 
 .teaching-link {
   padding: 10px 20px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: #fff;
+  background: var(--gradient);
+  color: white;
   text-decoration: none;
   border-radius: 8px;
   font-size: 0.9rem;
@@ -216,7 +216,7 @@
 
 .teaching-link:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 5px 20px rgba(30, 58, 95, 0.3);
   opacity: 0.9;
 }
 

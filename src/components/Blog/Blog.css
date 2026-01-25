@@ -48,7 +48,7 @@
 
 .blog-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 15px 35px rgba(30, 58, 95, 0.15);
 }
 
 .blog-image {
@@ -69,8 +69,8 @@
   position: absolute;
   top: 1rem;
   right: 1rem;
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--bg-primary);
+  background: rgba(254, 254, 254, 0.95);
+  color: var(--text-primary);
   padding: 0.3rem 0.8rem;
   border-radius: 15px;
   font-size: 0.8rem;
@@ -139,7 +139,7 @@
 }
 
 .blog-tag {
-  background: rgba(6, 182, 212, 0.2);
+  background: rgba(30, 58, 95, 0.1);
   color: var(--accent);
   padding: 0.2rem 0.6rem;
   border-radius: 12px;
