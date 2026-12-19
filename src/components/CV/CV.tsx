@@ -3,7 +3,8 @@ import ExternalLink from '../ExternalLink';
 import { Paper, useContent } from '../../contexts/ContentContext';
 import './CV.css';
 
-const pdfURL = '/CV_HirotoOsaka.pdf';
+// Keep the public filename stable while refreshing cached downloads.
+const pdfURL = '/CV_HirotoOsaka.pdf?v=584084ed';
 const labURL = 'https://weblab.t.u-tokyo.ac.jp/en/';
 const roles = [
   {

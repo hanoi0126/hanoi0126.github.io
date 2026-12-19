@@ -369,7 +369,13 @@
     top: 9px;
     left: -17px;
   }
-  #cv .timeline-content::before { width: 6px; height: 6px; box-shadow: 0 0 0 2px white; }
+  #cv .timeline-content::before { box-shadow: 0 0 0 2px white; }
+  #cv .timeline > li:not(:first-child) .timeline-content::before { background: #829dbc; }
+  #cv .timeline > li:not(:last-child) .timeline-content::after {
+    width: 2px;
+    background: #a2b6cd;
+    transform: translateX(-50%);
+  }
   #cv .timeline > .cv-row + .cv-row { margin-top: 0; }
   #cv .timeline-content p { margin-top: 1px; line-height: 1.32; }
   #cv .timeline > li:not(:last-child) .timeline-content { padding-bottom: 9px; }

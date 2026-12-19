@@ -1,3 +1,4 @@
+import { createHash } from 'crypto';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { fireEvent, render, screen, within } from '@testing-library/react';
@@ -140,10 +141,13 @@ test('opens the CV directly and returns to the homepage via the hash', async () 
   expect(roles[2]).toHaveTextContent('Implemented new generative AI methods in joint research');
   expect(screen.getAllByRole('article')).toHaveLength(4);
   expect(screen.getByText('2024–Present')).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'View PDF' })).toHaveAttribute('href', '/CV_HirotoOsaka.pdf');
+  const pdf = readFileSync(join(__dirname, '../public/CV_HirotoOsaka.pdf'));
+  const version = createHash('sha256').update(pdf).digest('hex').slice(0, 8);
+  const pdfURL = `/CV_HirotoOsaka.pdf?v=${version}`;
+  expect(screen.getByRole('link', { name: 'View PDF' })).toHaveAttribute('href', pdfURL);
   const download = screen.getByRole('link', { name: 'Download PDF' });
   expect(download).toHaveAttribute('download', 'CV_HirotoOsaka.pdf');
-  expect(download).toHaveAttribute('href', '/CV_HirotoOsaka.pdf');
+  expect(download).toHaveAttribute('href', pdfURL);
 
   window.history.replaceState(null, '', '/#publications');
   fireEvent(window, new HashChangeEvent('hashchange'));
