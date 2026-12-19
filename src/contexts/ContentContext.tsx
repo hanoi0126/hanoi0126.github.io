@@ -1,123 +1,83 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import yaml from 'js-yaml';
+import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { load } from 'js-yaml';
 
-export type SupportedLanguage = 'en' | 'jp';
-
-type DeepPartial<T> = {
-	[P in keyof T]?: T[P] extends object ? DeepPartial<T[P]> : T[P];
-};
-
-export interface AppContent {
-	languages: SupportedLanguage[];
-	navbar: Record<SupportedLanguage, {
-		brand: string;
-		links: { id: string; label: string }[];
-	}>;
-	hero: {
-		socialLinks: Array<{ id: string; url: string; icon: string; label: string }>;
-	} & Record<SupportedLanguage, {
-		name: string;
-		role: string;
-		affiliation: string;
-		aboutTitle: string;
-		aboutDescriptionHtml: string;
-		interestsTitle: string;
-		interests: string[];
-		educationTitle: string;
-		education: Array<{ degree: string; school: string; lab?: string; period: string }>;
-	}>;
-	publications: {
-		categories: Record<SupportedLanguage, {
-			international: string;
-			domestic: string;
-			journal: string;
-			all: string;
-		}>;
-		list: Array<{
-			id: string;
-			type: 'international' | 'domestic' | 'journal';
-			title: Record<SupportedLanguage, string>;
-			authors: string[];
-			conference: Record<SupportedLanguage, string>;
-			year: string;
-			keywords: Record<SupportedLanguage, string[]>;
-			isNew?: boolean;
-			links?: Array<{ label: string; url: string }>;
-		}>;
-	};
-	teaching: Record<SupportedLanguage, {
-		title: string;
-		courses: Array<{
-			title: string;
-			organization?: string;
-			period?: string;
-			role?: string;
-			status?: string;
-			statusLabel?: string;
-			description?: string;
-			topics?: string[];
-			highlights?: string[];
-			links?: Array<{ label: string; url: string }>;
-		}>;
-	}>;
-	blog: {
-		title: Record<SupportedLanguage, string>;
-		list: Array<{
-			id: string;
-			category: string;
-			title: string;
-			excerpt: string;
-			date: string;
-			icon: string;
-			tags: string[];
-			url: string;
-			stats: { likes: number; bookmarks: number };
-		}>;
-	};
-	footer: Record<SupportedLanguage, { copyright: string }>;
+export interface Paper {
+  id: string;
+  title: string;
+  venue: string;
+  authors: string[];
+  links: { label: string; url: string }[];
 }
 
-interface ContentContextType {
-	content: AppContent | null;
-	isLoading: boolean;
-	error: string | null;
+export interface Publication extends Paper {
+  summary: string;
+  figure: {
+    src: string;
+    width: number;
+    height: number;
+    caption: string;
+    alt: string;
+  };
+  bibtex?: string;
 }
 
-const ContentContext = createContext<ContentContextType | undefined>(undefined);
+interface AppContent {
+  profile: {
+    name: string;
+    email: string;
+    scholar: string;
+    github: string;
+    x: string;
+    linkedin: string;
+  };
+  publications: Publication[];
+  domesticPapers: Paper[];
+  blog: { title: string; date: string; url: string }[];
+  teaching: {
+    title: string;
+    organization: string;
+    period: string;
+    role: string;
+    url: string;
+  }[];
+}
 
-export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-	const [content, setContent] = useState<AppContent | null>(null);
-	const [error, setError] = useState<string | null>(null);
-	const [isLoading, setIsLoading] = useState<boolean>(true);
+const ContentContext = createContext<AppContent | null>(null);
 
-	useEffect(() => {
-		const load = async () => {
-			try {
-				const res = await fetch('/content.yaml', { cache: 'no-cache' });
-				if (!res.ok) throw new Error(`Failed to fetch content.yaml: ${res.status}`);
-				const text = await res.text();
-				const data = yaml.load(text) as DeepPartial<AppContent>;
-				setContent(data as AppContent);
-			} catch (e: any) {
-				setError(e?.message ?? 'Unknown error while loading content');
-			} finally {
-				setIsLoading(false);
-			}
-		};
-		load();
-	}, []);
+export function ContentProvider({ children }: { children: ReactNode }) {
+  const [content, setContent] = useState<AppContent | null>(null);
+  const [failed, setFailed] = useState(false);
 
-	const value = useMemo(() => ({ content, isLoading, error }), [content, isLoading, error]);
+  useEffect(() => {
+    const controller = new AbortController();
+    async function loadContent() {
+      const res = await fetch('/content.yaml', { signal: controller.signal, cache: 'no-cache' });
+      if (!res.ok) throw new Error(`content.yaml: HTTP ${res.status}`);
+      const data = load(await res.text()) as AppContent;
+      if (!data?.profile || !Array.isArray(data.publications) || !Array.isArray(data.domesticPapers)) {
+        throw new Error('Invalid content.yaml');
+      }
+      setContent(data);
+    }
+    loadContent().catch(() => {
+      if (!controller.signal.aborted) setFailed(true);
+    });
+    return () => controller.abort();
+  }, []);
 
-	return (
-		<ContentContext.Provider value={value}>
-			{children}
-		</ContentContext.Provider>
-	);
-};
+  if (failed) {
+    return (
+      <main className="wrap">
+        <p role="alert">The profile could not be loaded. <a href="/">Try again</a></p>
+      </main>
+    );
+  }
+  if (!content) return null;
+  return <ContentContext.Provider value={content}>{children}</ContentContext.Provider>;
+}
 
-export const useContent = (): ContentContextType => {
-	const ctx = useContext(ContentContext);
-	if (!ctx) throw new Error('useContent must be used within ContentProvider');
-	return ctx;
-};
+export function useContent() {
+  const content = useContext(ContentContext);
+  if (!content) throw new Error('useContent must be used within ContentProvider');
+  return content;
+}

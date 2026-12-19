@@ -1,212 +1,105 @@
-languages:
-  - en
-  - jp
+profile:
+  name: Hiroto Osaka
+  email: hiroto.osaka@weblab.t.u-tokyo.ac.jp
+  scholar: https://scholar.google.co.jp/citations?user=_-G14LAAAAAJ
+  github: https://github.com/hanoi0126
+  x: https://x.com/hanoi0712
+  linkedin: https://www.linkedin.com/in/hiroto-osaka-7930562b1/
 
-navbar:
-  en:
-    brand: "Hiroto Osaka"
-    links:
-      - id: home
-        label: "Home"
-      - id: publications
-        label: "Publications"
-      - id: teaching
-        label: "Teaching"
-      - id: blog
-        label: "Blog"
-  jp:
-    brand: "Hiroto Osaka"
-    links:
-      - id: home
-        label: "Home"
-      - id: publications
-        label: "Publications"
-      - id: teaching
-        label: "Teaching"
-      - id: blog
-        label: "Blog"
-
-hero:
-  socialLinks:
-    - id: "github"
-      url: "https://github.com/hanoi0126"
-      icon: "/icons/github.svg"
-      label: "GitHub"
-    - id: "x"
-      url: "https://twitter.com/hanoi0712"
-      icon: "/icons/x.svg"
-      label: "X"
-    - id: "linkedin"
-      url: "https://www.linkedin.com/in/hiroto-osaka-7930562b1/"
-      icon: "/icons/linkedin.svg"
-      label: "LinkedIn"
-    - id: "google-scholar"
-      url: "https://scholar.google.co.jp/citations?user=_-G14LAAAAAJ"
-      icon: "/icons/google-scholar.svg"
-      label: "Google Scholar"
-    - id: "zenn"
-      url: "https://zenn.dev/hiroto0126"
-      icon: "/icons/zenn.svg"
-      label: "Zenn"
-  en:
-    name: "Hiroto Osaka"
-    role: "Master's Student & AI Engineer"
-    affiliation: "University of Tokyo"
-    aboutTitle: "About Me"
-    aboutDescriptionHtml: |
-      Member of the <a href="https://weblab.t.u-tokyo.ac.jp/en/" target="_blank" rel="noopener noreferrer">Matsuo-Iwasawa Lab</a> at the Graduate School of Engineering, The University of Tokyo. At <a href="https://neoai.jp/" target="_blank" rel="noopener noreferrer">neoAI Inc.</a>, serves as Solution Manager & AI Engineer, focusing on developing and delivering AI technology-based solutions.
-    interestsTitle: "Research Interests"
-    interests:
-      - "Multi-Modal Models"
-      - "Vision-Language Models"
-      - "Diffusion Models"
-    educationTitle: "Education"
-    education:
-      - degree: "Technology Management for Innovation (TMI)"
-        school: "University of Tokyo"
-        lab: "Matsuo-Iwasawa Lab"
-        period: "2025.04 - Now"
-      - degree: "Program for Social Innovation (PSI)"
-        school: "University of Tokyo"
-        lab: "Matsuo-Iwasawa Lab"
-        period: "2021.04 - 2025.03"
-      - degree: "Sendai Second High School"
-        period: "2018.04 - 2021.03"
-  jp:
-    name: "Hiroto Osaka"
-    role: "Master's Student & AI Engineer"
-    affiliation: "University of Tokyo"
-    aboutTitle: "About Me"
-    aboutDescriptionHtml: |
-      東京大学 工学系研究科 <a href="https://weblab.t.u-tokyo.ac.jp/" target="_blank" rel="noopener noreferrer">松尾・岩澤研究室</a> に所属。<a href="https://neoai.jp/" target="_blank" rel="noopener noreferrer">株式会社 neoAI</a> では neoAI Enterprise の部長として、AI 技術を活用したソリューションの提供に従事。
-    interestsTitle: "Research Interests"
-    interests:
-      - "人工知能（Artificial Intelligence）"
-      - "深層学習（Deep Learning）"
-      - "マルチモーダルモデル（Multi-Modal）"
-    educationTitle: "Education"
-    education:
-      - degree: "工学系研究科 技術経営戦略学専攻"
-        school: "東京大学大学院"
-        lab: "松尾・岩澤研究室"
-        period: "2025.04 - Now"
-      - degree: "システム創成学科 知能社会システムコース"
-        school: "東京大学"
-        lab: "松尾・岩澤研究室"
-        period: "2021.04 - 2025.03"
-      - degree: "宮城県立仙台第二高等学校"
-        period: "2018.04 - 2021.03"
-
+# Displayed in order. The profile links to the paper with id "visual-reasoning".
 publications:
-  categories:
-    en:
-      international: "International"
-      domestic: "Domestic"
-      journal: "Journal"
-      all: "All Publications"
-    jp:
-      international: "国際会議"
-      domestic: "国内会議"
-      journal: "論文誌"
-      all: "全ての業績"
-  list:
-    - id: "1"
-      type: "domestic"
-      title:
-        en: "Improving Reference Image Replication for Tuning-Free Personalized Image Generation"
-        jp: "パーソナライズ画像生成における参照画像の複製効果の定量的評価と改善"
-      authors:
-        - "大坂 洋豊"
-        - "鈴木 雅大"
-        - "松尾 豊"
-      conference:
-        en: "The Japanese Society for Artificial Intelligence (JSAI) 2025"
-        jp: "2025年度人工知能学会全国大会"
-      year: "2025"
-      keywords:
-        en: ["Diffusion Models", "Personalized Image Generation"]
-        jp: ["拡散モデル", "パーソナライズ画像生成"]
-      isNew: false
-      links:
-        - label: "Paper"
-          url: "https://doi.org/10.11517/pjsai.JSAI2025.0_4N2GS704"
-    - id: "2"
-      type: "journal"
-      title:
-        en: "Improving Reference Image Replication for Tuning-Free Personalized Image Generation"
-        jp: "パーソナライズ画像生成における参照画像の複製効果の定量的評価と改善"
-      authors:
-        - "大坂 洋豊"
-        - "鈴木 雅大"
-        - "松尾 豊"
-      conference:
-        en: "Information Processing Society of Japan (IPSJ) 2026"
-        jp: "情報処理学会論文誌 2026年1月号"
-      year: "2026"
-      keywords:
-        en: ["Diffusion Models", "Personalized Image Generation"]
-        jp: ["拡散モデル", "パーソナライズ画像生成"]
-      isNew: true
-      links:
-        - label: "Announcement"
-          url: "https://weblab.t.u-tokyo.ac.jp/news/20251008/"
+  - id: visual-reasoning
+    title: What Keeps Vision-Language Models Looking at the Image?
+    venue: ICLR 2027
+    authors:
+      - Hiroto Osaka
+      - Shohei Taniguchi
+      - Gouki Minegishi
+      - Kai Yamashita
+      - Masahiro Suzuki
+      - Yutaka Matsuo
+    summary: Vision-language models rely less on the image when the text already contains the details they need to answer.
+    figure:
+      src: /figures/visual-reasoning.png
+      width: 3217
+      height: 1113
+      caption: Experimental design
+      alt: Four tests of how models depend on images, varying the response format, image description, question-time access and when attributes are expressed.
+    links:
+      - label: arXiv
+        url: https://arxiv.org/abs/2607.12815
+      - label: PDF
+        url: https://arxiv.org/pdf/2607.12815
+    bibtex: |-
+      @misc{osaka2026keeps,
+        title = {What Keeps Vision-Language Models Looking at the Image?},
+        author = {Hiroto Osaka and Shohei Taniguchi and Gouki Minegishi and Kai Yamashita and Masahiro Suzuki and Yutaka Matsuo},
+        year = {2026},
+        eprint = {2607.12815},
+        archivePrefix = {arXiv},
+        primaryClass = {cs.AI},
+        url = {https://arxiv.org/abs/2607.12815}
+      }
 
-teaching:
-  en:
-    title: "Teaching"
-    courses:
-      - title: "Deep Generative Model"
-        organization: "The University of Tokyo, Matsuo-Iwasawa Lab"
-        period: "2026 Spring, 2025 Summer, 2025 Spring, 2024 Summer"
-        role: "Exercise Instructor"
-        status: "ongoing"
-        statusLabel: "Ongoing"
-        links:
-          - label: "Course Website"
-            url: "https://weblab.t.u-tokyo.ac.jp/lecture/course-list/deep-generative-model/"
-  jp:
-    title: "Teaching"
-    courses:
-      - title: "深層生成モデル（Deep Learning 応用講座）"
-        organization: "東京大学 松尾・岩澤研究室"
-        period: "2026 Spring, 2025 Summer, 2025 Spring, 2024 Summer"
-        role: "演習講師"
-        status: "ongoing"
-        statusLabel: "開講中"
-        links:
-          - label: "講座詳細"
-            url: "https://weblab.t.u-tokyo.ac.jp/lecture/course-list/deep-generative-model/"
+  - id: personalized-image-generation
+    title: Improving Reference Image Replication for Tuning-Free Personalized Image Generation
+    venue: IPSJ 2026
+    authors:
+      - Hiroto Osaka
+      - Masahiro Suzuki
+      - Yutaka Matsuo
+    summary: We reduce how much image generators copy a reference photo while preserving the person’s identity.
+    figure:
+      src: /figures/personalized-image-generation.png
+      width: 1648
+      height: 567
+      caption: Image comparison
+      alt: Examples comparing reference photos and prompts with outputs from FastComposer, Face Separation Loss, and Essential Loss.
+    links:
+      - label: Journal
+        url: https://doi.org/10.20729/0002006761
+
+domesticPapers:
+  - id: jsai-2026
+    title: Visual Access Boundaries in Vision-Language Models
+    venue: JSAI 2026
+    authors:
+      - Hiroto Osaka
+      - Shohei Taniguchi
+      - Gouki Minegishi
+      - Kai Yamashita
+      - Masahiro Suzuki
+      - Yutaka Matsuo
+    links:
+      - label: Paper
+        url: https://doi.org/10.11517/pjsai.JSAI2026.0_2K6GS7d03
+      - label: Program
+        url: https://pub.confit.atlas.jp/en/event/jsai2026/presentation/2K6-GS-7d-03
+
+  - id: jsai-2025
+    title: Improving Reference Image Replication for Tuning-Free Personalized Image Generation
+    venue: JSAI 2025
+    authors:
+      - Hiroto Osaka
+      - Masahiro Suzuki
+      - Yutaka Matsuo
+    links:
+      - label: Paper
+        url: https://doi.org/10.11517/pjsai.JSAI2025.0_4N2GS704
+      - label: Program
+        url: https://confit.atlas.jp/guide/event/jsai2025/subject/4N2-GS-7-04/detail
 
 blog:
-  title:
-    en: "Blog"
-    jp: "Blog"
-  list:
-    - id: "1"
-      category: "tech"
-      title: "LLM x Slack x Notion で論文インプットを効率化し、社内ナレッジ蓄積もできるようにした話"
-      excerpt: "AWS LambdaとSlack API、Notion APIを組み合わせて、論文の要約と知識共有を自動化するシステムを構築。社内の情報共有とナレッジ蓄積を効率化した実践事例を紹介。"
-      date: "2025.03.22"
-      icon: "🤖"
-      tags: ["AWS", "Slackbot", "LLM", "OpenAI API"]
-      url: "https://zenn.dev/neoai/articles/768b65f5655171"
-      stats:
-        likes: 123
-        bookmarks: 55
-    - id: "2"
-      category: "tech"
-      title: "スマホ1タップで作業時間を記録！Notion ×Vercel ×Claude Code で作った時間管理システム"
-      excerpt: "WristOffアプリとNotion API、Vercelを組み合わせて、スマホから1タップで研究時間を記録できるシステムを開発。Claude Codeで1.5時間で実装し、運用コスト0円で時間管理を可視化。"
-      date: "2026.01.13"
-      icon: "⏱️"
-      tags: ["TypeScript", "Vercel", "Notion", "Claude Code"]
-      url: "https://zenn.dev/hiroto0126/articles/f19adaf776aa16"
-      stats:
-        likes: 26
-        bookmarks: 7
+  - title: A one-tap research timer with Notion, Vercel and Claude Code
+    date: "2026-01-13"
+    url: https://zenn.dev/hiroto0126/articles/f19adaf776aa16
+  - title: How we share research papers with an LLM, Slack and Notion
+    date: "2025-03-22"
+    url: https://zenn.dev/neoai/articles/768b65f5655171
 
-footer:
-  en:
-    copyright: "© 2026 Hiroto Osaka. All rights reserved."
-  jp:
-    copyright: "© 2026 Hiroto Osaka. All rights reserved."
+teaching:
+  - title: Deep Generative Model
+    organization: Matsuo–Iwasawa Lab
+    period: 2024–2026
+    role: Exercise Instructor
+    url: https://weblab.t.u-tokyo.ac.jp/lecture/course-list/deep-generative-model/

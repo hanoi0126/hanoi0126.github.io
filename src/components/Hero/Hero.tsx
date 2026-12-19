@@ -1,82 +1,52 @@
-import React from 'react';
-import { useLanguage } from '../../contexts/LanguageContext';
 import { useContent } from '../../contexts/ContentContext';
+import ExternalLink from '../ExternalLink';
+import Icon from '../Icon';
 import './Hero.css';
 
-const Hero: React.FC = () => {
-  const { language } = useLanguage();
-  const { content, isLoading } = useContent();
-
-  if (isLoading || !content) return null;
-
-  const heroContent = content.hero[language];
+export default function Hero() {
+  const { profile, publications } = useContent();
+  const paper = publications.find(item => item.id === 'visual-reasoning');
 
   return (
-    <section id="home" className="hero">
-      <div className="hero-container">
-        <div className="hero-left">
-          <div className="profile-image">
-            <img src="/face.jpg" alt="Hiroto Osaka" />
-          </div>
-          <h1 className="profile-name">{heroContent.name}</h1>
-          <p className="profile-role">{heroContent.role}</p>
-          <p className="profile-affiliation">{heroContent.affiliation}</p>
-          
-          <div className="social-links">
-            {content.hero.socialLinks.map((link) => (
-              <a
-                key={link.id}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={link.label}
-              >
-                <img src={link.icon} alt={link.label} />
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <div className="hero-right">
-          <div className="about-section">
-            <h2>{heroContent.aboutTitle}</h2>
-            <div
-              className="about-description"
-              dangerouslySetInnerHTML={{ __html: heroContent.aboutDescriptionHtml }}
-            />
-          </div>
-
-          <div className="info-sections">
-            <div className="interests-section">
-              <h3>{heroContent.interestsTitle}</h3>
-              <ul>
-                {heroContent.interests.map((interest, index) => (
-                  <li key={index}>{interest}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="education-section">
-              <h3>{heroContent.educationTitle}</h3>
-              <div className="education-timeline">
-                {heroContent.education.map((edu, index) => (
-                  <div key={index} className="education-item">
-                    <div className="timeline-marker"></div>
-                    <div className="education-content">
-                      <p className="education-degree">{edu.degree}</p>
-                      <p className="education-school">{edu.school}</p>
-                      {edu.lab && <p className="education-lab">{edu.lab}</p>}
-                      <p className="education-period">{edu.period}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+    <section className="intro" aria-labelledby="person">
+      <h1 id="person">{profile.name}</h1>
+      <img className="portrait" src="/face.jpg" alt={profile.name} width="895" />
+      <div className="bio">
+        <p>
+          I’m a master’s student in the{' '}
+          <ExternalLink className="nowrap" href="https://weblab.t.u-tokyo.ac.jp/en/">
+            Matsuo–Iwasawa Lab
+          </ExternalLink>{' '}
+          at the University of Tokyo.
+        </p>
+        <p>
+          My research focuses on <strong>visual reasoning</strong>
+          {paper && (
+            <>&nbsp;<ExternalLink
+              className="paper-ref"
+              href={paper.links[0].url}
+              title={paper.title}
+              aria-label={`${paper.venue} — ${paper.title}`}
+            >
+              {paper.venue}
+            </ExternalLink></>
+          )}, with the goal of understanding how models can best utilize visual information
+          throughout the reasoning process. In particular, I’m interested in what visual
+          information models need, when they need it, and how they use it.
+        </p>
+        <p>
+          I joined <ExternalLink href="https://neoai.jp/">neoAI</ExternalLink> in 2023 and
+          now lead a department within its <span className="division">Applied Intelligence Division.</span>
+        </p>
+      </div>
+      <div className="contacts">
+        <a href={`mailto:${profile.email}`} title={profile.email}><Icon name="mail" />Email</a>
+        <ExternalLink href={profile.scholar}><Icon name="scholar" />Google Scholar</ExternalLink>
+        <ExternalLink href={profile.github}><Icon name="github" />GitHub</ExternalLink>
+        <ExternalLink href={profile.x} className="social" aria-label="X" title="X · @hanoi0712">
+          <Icon name="x" />
+        </ExternalLink>
       </div>
     </section>
   );
-};
-
-export default Hero; 
+}

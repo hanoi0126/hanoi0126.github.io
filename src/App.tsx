@@ -1,31 +1,23 @@
-import React from 'react';
-import { LanguageProvider } from './contexts/LanguageContext';
+import { ContentProvider } from './contexts/ContentContext';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
+import Publications from './components/Publications/Publications';
+import Blog from './components/Blog/Blog';
+import Teaching from './components/Teaching/Teaching';
 import Footer from './components/Footer/Footer';
 import './App.css';
-import Publications from './components/Publications/Publications';
-import Teaching from './components/Teaching/Teaching';
-import Blog from './components/Blog/Blog';
-import { ContentProvider } from './contexts/ContentContext';
 
-const App: React.FC = () => {
+export default function App() {
   return (
     <ContentProvider>
-      <LanguageProvider>
-        <div className="app">
-          <Navbar />
-          <main>
-            <Hero />
-            <Publications />
-            <Teaching />
-            <Blog />
-          </main>
-          <Footer />
-        </div>
-      </LanguageProvider>
+      <Navbar />
+      <main className="wrap">
+        <Hero />
+        <Publications />
+        <Blog />
+        <Teaching />
+      </main>
+      <Footer />
     </ContentProvider>
   );
-};
-
-export default App; 
+}

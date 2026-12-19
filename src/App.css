@@ -1,12 +1,55 @@
-/* グローバルリンクスタイル */
-a {
-  text-decoration: none;
-  color: inherit;
+.wrap {
+  width: min(920px, 100% - 112px);
+  margin-inline: auto;
 }
 
-.timeline-content a,
-.timeline-content h4,
-.timeline-content p {
-  text-decoration: none !important;
-  border-bottom: none !important;
-} 
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font: 500 2.1rem/1.2 var(--title);
+  letter-spacing: -0.032em;
+}
+
+h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  margin-top: -0.16em;
+}
+
+@media (max-width: 960px) {
+  .wrap {
+    width: calc(100% - 76px);
+  }
+}
+
+@media (max-width: 780px) {
+  .wrap {
+    width: min(100% - 52px, 665px);
+  }
+}
+
+@media (max-width: 605px) {
+  .wrap {
+    width: calc(100% - 42px);
+  }
+
+  h2 {
+    font-size: 1.85rem;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 365px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+}
+
+@media print {
+  .wrap {
+    width: 96%;
+  }
+}

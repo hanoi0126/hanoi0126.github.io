@@ -1,122 +1,85 @@
-import React, { useState } from 'react';
+import { Fragment, ReactNode, useState } from 'react';
+import { Paper, Publication, useContent } from '../../contexts/ContentContext';
+import ExternalLink from '../ExternalLink';
+import Icon from '../Icon';
+import PaperDialog from './PaperDialog';
 import './Publications.css';
-import { useLanguage } from '../../contexts/LanguageContext';
-import { useContent } from '../../contexts/ContentContext';
 
-type PublicationType = 'international' | 'domestic' | 'journal';
-type Language = 'jp' | 'en';
-
-const Publications: React.FC = () => {
-  const [category, setCategory] = useState<'all' | PublicationType>('all');
-  const { language } = useLanguage();
-  const { content, isLoading } = useContent();
-
-  if (isLoading || !content) return null;
-
-  // Sort by ID descending (newest first)
-  const publications = [...content.publications.list].sort((a, b) => 
-    parseInt(b.id) - parseInt(a.id)
-  );
-  const filteredPublications = category === 'all'
-    ? publications
-    : publications.filter(pub => pub.type === category);
-
-  const getCategoryTag = (type: PublicationType) => {
-    const tags = {
-      international: 'international-tag',
-      domestic: 'domestic-tag',
-      journal: 'journal-tag'
-    } as const;
-    return tags[type];
-  };
-
-  const getCategoryText = (type: PublicationType): string => {
-    const texts = content.publications.categories as Record<Language, Record<PublicationType | 'all', string>>;
-    return texts[language][type];
-  };
-
-  const allText = content.publications.categories[language].all;
+function PaperDetails({ paper, children }: { paper: Paper | Publication; children?: ReactNode }) {
+  const { profile } = useContent();
 
   return (
-    <section id="publications" className="section">
-      <h2 className="section-title">{language === 'jp' ? 'Publications' : 'Publications'}</h2>
-      
-      <div className="publication-categories">
-        <button 
-          className={`category-btn ${category === 'all' ? 'active' : ''}`}
-          onClick={() => setCategory('all')}
-        >
-          {allText}
-        </button>
-        <button 
-          className={`category-btn ${category === 'international' ? 'active' : ''}`}
-          onClick={() => setCategory('international')}
-        >
-          {getCategoryText('international')}
-        </button>
-        <button 
-          className={`category-btn ${category === 'domestic' ? 'active' : ''}`}
-          onClick={() => setCategory('domestic')}
-        >
-          {getCategoryText('domestic')}
-        </button>
-        <button 
-          className={`category-btn ${category === 'journal' ? 'active' : ''}`}
-          onClick={() => setCategory('journal')}
-        >
-          {getCategoryText('journal')}
-        </button>
+    <div className="paper-body">
+      <h4><ExternalLink href={paper.links[0].url}>{paper.title}</ExternalLink></h4>
+      <p className="authors">
+        {paper.authors.map((name, index) => (
+          <Fragment key={name}>
+            {index > 0 && ', '}
+            {name === profile.name ? <strong>{name}</strong> : <span>{name}</span>}
+          </Fragment>
+        ))}
+      </p>
+      {'summary' in paper && <p className="summary">{paper.summary}</p>}
+      <div className="links">
+        <span className="venue">{paper.venue}</span>
+        {paper.links.map(link => (
+          <ExternalLink key={link.url} href={link.url}>
+            {['PDF', 'Journal', 'Paper'].includes(link.label) && <Icon name="pdf" />}
+            {link.label}
+          </ExternalLink>
+        ))}
+        {children}
       </div>
+    </div>
+  );
+}
 
-      <div className="publications-grid">
-        {filteredPublications.map((pub) => (
-          <article key={pub.id} className="publication-card fade-in" data-type={pub.type}>
-            <div className="publication-content">
-              <div className="publication-header">
-                <div className={`publication-type-tag ${getCategoryTag(pub.type)}`}>
-                  {getCategoryText(pub.type)}
-                </div>
-                {pub.isNew && <span className="new-badge">{language === 'jp' ? '新着' : 'New'}</span>}
-              </div>
-              <h3 className="publication-title">{pub.title[language]}</h3>
-              <p className="publication-authors">
-                {pub.authors.map((author, index) => (
-                  <span key={index} className={author.includes('大坂 洋豊') ? 'author-highlight' : ''}>
-                    {author}
-                    {index < pub.authors.length - 1 ? '、' : ''}
-                  </span>
-                ))}
-              </p>
-              <p className="publication-conference">{pub.conference[language]}</p>
-              <div className="publication-meta">
-                <div className="publication-year">{pub.year}</div>
-                <div className="publication-keywords">
-                  {pub.keywords[language].map((keyword: string) => (
-                    <span key={keyword} className="keyword-tag">{keyword}</span>
-                  ))}
-                </div>
-              </div>
-              {pub.links && pub.links.length > 0 && (
-                <div className="publication-links">
-                  {pub.links.map((link, index) => (
-                    <a
-                      key={index}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="pub-link"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
+export default function Publications() {
+  const { publications, domesticPapers } = useContent();
+  const [dialog, setDialog] = useState<{ paper: Publication; mode: 'figure' | 'citation' }>();
+
+  return (
+    <section className="research" id="publications" aria-labelledby="publications-heading">
+      <h2 id="publications-heading">Publications</h2>
+      <section id="peer-reviewed" aria-labelledby="peer-reviewed-heading">
+        <h3 id="peer-reviewed-heading">Peer-Reviewed Publications</h3>
+        {publications.map(paper => (
+          <article key={paper.id} className="paper">
+            <PaperDetails paper={paper}>
+              {paper.bibtex && (
+                <button aria-haspopup="dialog" onClick={() => setDialog({ paper, mode: 'citation' })}>
+                  BibTeX
+                </button>
               )}
-            </div>
+            </PaperDetails>
+            <button
+              className="plate"
+              title="Enlarge figure"
+              aria-label={`Enlarge figure for ${paper.venue}`}
+              aria-haspopup="dialog"
+              onClick={() => setDialog({ paper, mode: 'figure' })}
+            >
+              <img
+                src={paper.figure.src}
+                alt={paper.figure.alt}
+                width={paper.figure.width}
+                height={paper.figure.height}
+                loading="lazy"
+              />
+              <span className="zoom-icon"><Icon name="expand" /></span>
+            </button>
           </article>
         ))}
-      </div>
+      </section>
+      <section id="domestic" aria-labelledby="domestic-heading">
+        <h3 id="domestic-heading">Domestic Conference Papers</h3>
+        {domesticPapers.map(paper => (
+          <article key={paper.id}>
+            <PaperDetails paper={paper} />
+          </article>
+        ))}
+      </section>
+      {dialog && <PaperDialog {...dialog} onClose={() => setDialog(undefined)} />}
     </section>
   );
-};
-
-export default Publications; 
+}
