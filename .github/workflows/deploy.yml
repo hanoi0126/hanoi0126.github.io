@@ -18,12 +18,12 @@ jobs:
 
       - uses: actions/setup-node@v3
         with:
-          node-version: '18'
+          node-version: '24'
 
-      - run: yarn install
+      - run: npm ci
 
       - name: Build to build/
-        run: yarn build
+        run: npm run build
 
       - name: Move build → docs
         run: |
