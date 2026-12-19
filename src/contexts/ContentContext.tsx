@@ -9,15 +9,16 @@ export interface Paper {
   links: { label: string; url: string }[];
 }
 
+export interface ImageDetail {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
 export interface Publication extends Paper {
   summary: string;
-  figure: {
-    src: string;
-    width: number;
-    height: number;
-    caption: string;
-    alt: string;
-  };
+  figure: ImageDetail & { caption: string };
   bibtex?: string;
 }
 
@@ -32,6 +33,15 @@ interface AppContent {
   };
   publications: Publication[];
   domesticPapers: Paper[];
+  projects?: {
+    id: string;
+    title: string;
+    icon: string;
+    summary: string;
+    github: string;
+    dashboard?: ImageDetail;
+    article?: string;
+  }[];
   blog: { title: string; date: string; url: string }[];
   teaching: {
     title: string;

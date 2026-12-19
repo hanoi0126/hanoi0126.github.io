@@ -89,6 +89,25 @@ domesticPapers:
       - label: Program
         url: https://confit.atlas.jp/guide/event/jsai2025/subject/4N2-GS-7-04/detail
 
+projects:
+  - id: multi-cc-usage
+    title: multi-cc-usage
+    icon: /projects/multi-cc-usage.svg
+    summary: Compare Claude Code usage and costs across multiple accounts in one local dashboard.
+    github: https://github.com/hanoi0126/multi-cc-usage
+    dashboard:
+      src: /projects/multi-cc-usage-dashboard.png
+      width: 1845
+      height: 1136
+      alt: Daily Claude Code usage by account, with separate totals for Personal, Lab, and Work.
+
+  - id: research-time-tracker
+    title: Research Time Tracker
+    icon: /projects/research-time-tracker.png
+    summary: Log research sessions in Notion with one tap on your phone. Breaks are subtracted automatically.
+    github: https://github.com/hanoi0126/research-time-tracker
+    article: https://zenn.dev/hiroto0126/articles/f19adaf776aa16
+
 blog:
   - title: A one-tap research timer with Notion, Vercel and Claude Code
     date: "2026-01-13"

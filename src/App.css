@@ -19,6 +19,37 @@ h2::after {
   margin-top: -0.16em;
 }
 
+.paper-body h4 a:hover, .project h3 a:hover, .links a:hover, .links button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 19px;
+  row-gap: 2px;
+  margin-top: 11px;
+  font-size: 0.895rem;
+  line-height: 1.4;
+  color: var(--accent);
+  font-weight: 550;
+}
+
+.links a, .links button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+}
+
+.links svg {
+  width: 16px;
+  height: 16px;
+}
+
 @media (max-width: 960px) {
   .wrap {
     width: calc(100% - 76px);
@@ -39,6 +70,17 @@ h2::after {
   h2 {
     font-size: 1.85rem;
     gap: 15px;
+  }
+
+  .links {
+    column-gap: 16px;
+    margin-top: 9px;
+  }
+}
+
+@media (max-width: 410px) {
+  .links {
+    column-gap: 13px;
   }
 }
 

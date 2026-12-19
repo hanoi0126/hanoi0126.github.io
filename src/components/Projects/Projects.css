@@ -1,0 +1,123 @@
+#projects {
+  margin-top: 32px;
+  scroll-margin-top: 12px;
+}
+
+#projects + .writing {
+  padding-top: 39px;
+}
+
+#projects h2 {
+  margin-bottom: 26px;
+}
+
+.project {
+  padding-left: 54px;
+}
+
+.project + .project {
+  margin-top: 17px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.project h3 {
+  font: 500 1.46rem/1.2 var(--title);
+  letter-spacing: -0.014em;
+}
+
+.project h3 a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.project h3 img {
+  position: absolute;
+  left: -54px;
+  top: -3px;
+}
+
+#research-time-tracker h3 img {
+  /* Account for the transparent border in the app icon. */
+  transform: scale(1.11);
+}
+
+.project p {
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+  margin-top: 4px;
+}
+
+.project .links {
+  margin-top: 6px;
+  column-gap: 21px;
+}
+
+.project .links span {
+  margin-left: -4px;
+  font-size: 0.815rem;
+  font-weight: 450;
+}
+
+#projects .viewer {
+  width: min(95vw, 1350px);
+}
+
+#projects .image-view button {
+  padding: 0;
+}
+
+@media (max-width: 780px) {
+  #projects {
+    margin-top: 20px;
+  }
+
+  .project h3 {
+    font-size: 1.32rem;
+  }
+
+  .project .links {
+    column-gap: 15px;
+  }
+}
+
+@media (max-width: 680px) {
+  #projects h2 {
+    margin-bottom: 19px;
+  }
+
+  #projects + .writing {
+    padding-top: 27px;
+  }
+
+  .project {
+    padding-left: 0;
+  }
+
+  .project + .project {
+    padding-top: 19px;
+  }
+
+  .project h3 {
+    font-size: 1.39rem;
+  }
+
+  .project h3 a {
+    min-height: 38px;
+    gap: 9px;
+  }
+
+  .project h3 img {
+    position: static;
+    width: 30px;
+    height: 30px;
+    margin-top: -4px;
+    flex-shrink: 0;
+  }
+
+  .project p {
+    margin-top: 6px;
+  }
+}

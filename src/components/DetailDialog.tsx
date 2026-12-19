@@ -1,21 +1,19 @@
 import { MouseEvent, useEffect, useRef, useState } from 'react';
-import { Publication } from '../../contexts/ContentContext';
-import Icon from '../Icon';
+import { ImageDetail } from '../contexts/ContentContext';
+import Icon from './Icon';
+import './DetailDialog.css';
 
-interface Props {
-  paper: Publication;
-  mode: 'figure' | 'citation';
-  onClose: () => void;
-}
+export type Detail = { title: string } & (
+  | { image: ImageDetail; bibtex?: never }
+  | { image?: never; bibtex: string }
+);
 
-export default function PaperDialog({ paper, mode, onClose }: Props) {
+export default function DetailDialog({ title, image, bibtex, onClose }: Detail & { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const citation = useRef<HTMLPreElement>(null);
   const [enlarged, setEnlarged] = useState(false);
   const [copyLabel, setCopyLabel] = useState('Copy');
-  const viewing = mode === 'figure';
-  const { figure } = paper;
 
   useEffect(() => {
     if (!dialog.current?.open) dialog.current?.showModal();
@@ -37,9 +35,9 @@ export default function PaperDialog({ paper, mode, onClose }: Props) {
   }
 
   async function copyCitation() {
-    if (!paper.bibtex) return;
+    if (!bibtex) return;
     try {
-      await navigator.clipboard.writeText(paper.bibtex);
+      await navigator.clipboard.writeText(bibtex);
       setCopyLabel('Copied');
     } catch {
       if (!citation.current) return;
@@ -60,17 +58,15 @@ export default function PaperDialog({ paper, mode, onClose }: Props) {
   return (
     <dialog
       ref={dialog}
-      className={viewing ? 'viewer' : undefined}
+      className={image ? 'viewer' : undefined}
       aria-labelledby="dialog-title"
       onClick={closeOnBackdrop}
       onClose={onClose}
     >
       <div className="dialog-bar">
-        <span id="dialog-title">
-          {viewing ? `${paper.venue} · ${figure.caption}` : `BibTeX · ${paper.links[0].label}`}
-        </span>
+        <span id="dialog-title">{title}</span>
         <div className="dialog-tools">
-          {viewing ? (
+          {image ? (
             <button onClick={() => zoom()}>{enlarged ? 'Fit' : 'Zoom in'}</button>
           ) : (
             <button aria-live="polite" onClick={copyCitation}>{copyLabel}</button>
@@ -80,14 +76,14 @@ export default function PaperDialog({ paper, mode, onClose }: Props) {
           </button>
         </div>
       </div>
-      {viewing ? (
+      {image ? (
         <div ref={viewport} className={enlarged ? 'image-view enlarged' : 'image-view'}>
-          <button onClick={zoom} aria-label={enlarged ? 'Fit figure' : 'Zoom in on figure'}>
-            <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} />
+          <button onClick={zoom} aria-label={enlarged ? 'Fit image' : 'Zoom in on image'}>
+            <img src={image.src} alt={image.alt} width={image.width} height={image.height} />
           </button>
         </div>
       ) : (
-        <pre tabIndex={0} ref={citation}>{paper.bibtex}</pre>
+        <pre tabIndex={0} ref={citation}>{bibtex}</pre>
       )}
     </dialog>
   );

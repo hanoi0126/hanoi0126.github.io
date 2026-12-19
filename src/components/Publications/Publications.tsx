@@ -2,7 +2,7 @@ import { Fragment, ReactNode, useState } from 'react';
 import { Paper, Publication, useContent } from '../../contexts/ContentContext';
 import ExternalLink from '../ExternalLink';
 import Icon from '../Icon';
-import PaperDialog from './PaperDialog';
+import DetailDialog, { Detail } from '../DetailDialog';
 import './Publications.css';
 
 function PaperDetails({ paper, children }: { paper: Paper | Publication; children?: ReactNode }) {
@@ -24,7 +24,7 @@ function PaperDetails({ paper, children }: { paper: Paper | Publication; childre
         <span className="venue">{paper.venue}</span>
         {paper.links.map(link => (
           <ExternalLink key={link.url} href={link.url}>
-            {['PDF', 'Journal', 'Paper'].includes(link.label) && <Icon name="pdf" />}
+            {link.label === 'PDF' && <Icon name="pdf" />}
             {link.label}
           </ExternalLink>
         ))}
@@ -36,7 +36,7 @@ function PaperDetails({ paper, children }: { paper: Paper | Publication; childre
 
 export default function Publications() {
   const { publications, domesticPapers } = useContent();
-  const [dialog, setDialog] = useState<{ paper: Publication; mode: 'figure' | 'citation' }>();
+  const [dialog, setDialog] = useState<Detail>();
 
   return (
     <section className="research" id="publications" aria-labelledby="publications-heading">
@@ -47,7 +47,13 @@ export default function Publications() {
           <article key={paper.id} className="paper">
             <PaperDetails paper={paper}>
               {paper.bibtex && (
-                <button aria-haspopup="dialog" onClick={() => setDialog({ paper, mode: 'citation' })}>
+                <button
+                  aria-haspopup="dialog"
+                  onClick={() => paper.bibtex && setDialog({
+                    title: `BibTeX · ${paper.links[0].label}`,
+                    bibtex: paper.bibtex,
+                  })}
+                >
                   BibTeX
                 </button>
               )}
@@ -57,7 +63,10 @@ export default function Publications() {
               title="Enlarge figure"
               aria-label={`Enlarge figure for ${paper.venue}`}
               aria-haspopup="dialog"
-              onClick={() => setDialog({ paper, mode: 'figure' })}
+              onClick={() => setDialog({
+                title: `${paper.venue} · ${paper.figure.caption}`,
+                image: paper.figure,
+              })}
             >
               <img
                 src={paper.figure.src}
@@ -79,7 +88,7 @@ export default function Publications() {
           </article>
         ))}
       </section>
-      {dialog && <PaperDialog {...dialog} onClose={() => setDialog(undefined)} />}
+      {dialog && <DetailDialog {...dialog} onClose={() => setDialog(undefined)} />}
     </section>
   );
 }

@@ -113,6 +113,11 @@ h1 {
   height: 15px;
 }
 
+.contacts .linkedin {
+  width: 16px;
+  height: 16px;
+}
+
 .contacts .social {
   width: 28px;
   justify-content: center;
@@ -228,16 +233,21 @@ h1 {
   }
 }
 
+@media (max-width: 380px) {
+  .contacts .github + span {
+    display: none;
+  }
+
+  .contacts a:has(.github),
+  .contacts .social {
+    width: 25px;
+    margin-left: -7px;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 365px) {
   .intro {
     grid-template-columns: 1fr 68px;
-  }
-
-  .contacts {
-    column-gap: 9px;
-  }
-
-  .contacts .social {
-    width: 22px;
   }
 }

@@ -42,7 +42,12 @@ export default function Hero() {
       <div className="contacts">
         <a href={`mailto:${profile.email}`} title={profile.email}><Icon name="mail" />Email</a>
         <ExternalLink href={profile.scholar}><Icon name="scholar" />Google Scholar</ExternalLink>
-        <ExternalLink href={profile.github}><Icon name="github" />GitHub</ExternalLink>
+        <ExternalLink href={profile.github} aria-label="GitHub" title="GitHub">
+          <Icon name="github" /><span>GitHub</span>
+        </ExternalLink>
+        <ExternalLink href={profile.linkedin} className="social" aria-label="LinkedIn" title="LinkedIn">
+          <Icon name="linkedin" />
+        </ExternalLink>
         <ExternalLink href={profile.x} className="social" aria-label="X" title="X · @hanoi0712">
           <Icon name="x" />
         </ExternalLink>
