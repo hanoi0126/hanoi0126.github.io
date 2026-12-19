@@ -22,6 +22,13 @@ export interface Publication extends Paper {
   bibtex?: string;
 }
 
+export interface Deck {
+  title: string;
+  date: string;
+  url: string;
+  topic: 'vision' | 'language' | 'diffusion';
+}
+
 interface AppContent {
   profile: {
     name: string;
@@ -42,6 +49,7 @@ interface AppContent {
     dashboard?: ImageDetail;
     article?: string;
   }[];
+  slides: Deck[];
   blog: { title: string; date: string; url: string }[];
   teaching: {
     title: string;

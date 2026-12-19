@@ -23,9 +23,11 @@ test('keeps Teaching on the homepage and links to the CV in the navigation', asy
   render(<App />);
   const nav = await screen.findByRole('navigation');
   const links = within(nav).getAllByRole('link');
-  expect(links.map(link => link.textContent)).toEqual(['About', 'Publications', 'Blog', 'CV']);
-  expect(links[3]).toHaveAttribute('href', '#cv');
+  expect(links.map(link => link.textContent)).toEqual(['About', 'Publications', 'Blog', 'Slides', 'CV']);
+  expect(links[4]).toHaveAttribute('href', '#cv');
   links.slice(0, 3).forEach(link => expect(document.getElementById(link.hash.slice(1))).toBeInTheDocument());
+  expect(links[3]).toHaveAttribute('href', '#slides');
+  expect(screen.queryByRole('heading', { name: 'Slides' })).not.toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Teaching' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Deep Generative Model' })).toBeInTheDocument();
   const blog = screen.getByRole('region', { name: 'Blog' });
@@ -153,4 +155,24 @@ test('opens the CV directly and returns to the homepage via the hash', async () 
   fireEvent(window, new HashChangeEvent('hashchange'));
   expect(await screen.findByRole('region', { name: 'Projects' })).toBeInTheDocument();
   expect(screen.queryByRole('region', { name: 'Education' })).not.toBeInTheDocument();
+});
+
+test('opens Slides separately and returns to the homepage', async () => {
+  window.history.replaceState(null, '', '/#slides');
+  render(<App />);
+  const main = await screen.findByRole('main');
+  expect(within(main).getByRole('heading', { level: 1 })).toHaveTextContent('Slides');
+  expect(screen.queryByRole('heading', { name: 'Projects' })).not.toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Slides' })).toHaveAttribute('aria-current', 'page');
+  expect(within(main).getAllByRole('heading', { level: 2 }).map(h => h.textContent))
+    .toEqual(['Multimodal models', 'Language models', 'Diffusion models']);
+  expect(main).not.toHaveTextContent(/\d+ slides|Deep Learning Reading Group/i);
+  expect([...main.querySelectorAll('section')].map(topic => topic.querySelectorAll('time').length))
+    .toEqual([4, 2, 2]);
+  const decks = main.querySelectorAll('a[href^="https://www.docswell.com/"]');
+  expect(new Set(Array.from(decks, link => link.href)).size).toBe(8);
+  window.history.replaceState(null, '', '/#home');
+  fireEvent(window, new HashChangeEvent('hashchange'));
+  expect(await screen.findByRole('region', { name: 'Projects' })).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Slides' })).not.toBeInTheDocument();
 });

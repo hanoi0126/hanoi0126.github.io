@@ -1,0 +1,63 @@
+#slides {
+  padding-top: 48px;
+  padding-bottom: 12px;
+  min-height: calc(100vh - 236px);
+}
+#slides h2 { display: block; margin: 0; text-wrap: pretty; }
+#slides h2::after { content: none; }
+#slides ul { margin: 0; padding: 0; list-style: none; }
+#slides .outward { width: 15px; height: 15px; stroke-width: 1.65; color:var(--accent); }
+#slides-heading { line-height: 1; margin-bottom: 35px; }
+#slides time {
+  grid-column: 1;
+  font-size: .83rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--sub);
+}
+.deck-term { white-space: nowrap; }
+.topic-entry:hover .deck-title { color: var(--accent); }
+.deck-title {
+  font-size: 1.08rem;
+  line-height: 1.44;
+  font-weight: 510;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  hyphens: none;
+}
+.deck-art { width: 100%; height: auto; display: block; stroke: none; aspect-ratio: 480/170; }
+.topic { display: grid; grid-template-columns: minmax(200px, 25%) 1fr; gap: 6%; }
+.topic + .topic { padding-top: 32px; margin-top: 30px; border-top: 1px solid var(--line); }
+.topic-head .deck-art { border-radius: 3px; }
+#slides .topic h2 { font-size: 1.48rem; line-height: 1.2; margin-top: 17px; letter-spacing: -.015em; }
+.topic li + li { margin-top: 22px; }
+.topic-entry { display: grid; grid-template-columns: 1fr 18px; align-items: baseline; gap: 5px 22px; color: var(--ink); }
+.topic-entry .outward { grid-row: 1; grid-column: 2; }
+@media (max-width: 960px) {
+  .topic { gap: 5%; }
+}
+@media (max-width: 780px) {
+  #slides { padding-top: 36px; }
+  #slides-heading { margin-bottom: 28px; }
+  .deck-title { font-size: 1.01rem; }
+  .topic { grid-template-columns: 155px 1fr; }
+  .topic-entry { gap: 5px 12px; }
+  #slides .topic h2 { font-size: 1.32rem; }
+}
+@media (max-width: 650px) {
+  #slides { padding-top: 30px; }
+  #slides-heading { font-size: 2.5rem; margin-bottom: 26px; }
+  .topic { display: block; }
+  .topic-head { display: flex; align-items: center; gap: 15px; margin-bottom: 19px; }
+  .topic-head .deck-art { width: 95px; }
+  #slides .topic h2 { margin: 0; font-size: 1.42rem; }
+  .topic li + li { margin-top: 17px; }
+  .topic + .topic { padding-top: 24px; margin-top: 22px; }
+}
+@media (max-width: 379px) {
+  .topic-head .deck-art { width: 69px; }
+  #slides .topic h2 { font-size: 1.3rem; }
+}
+@media print {
+  #slides { padding-top: 0; }
+  #slides li, .topic-head { break-inside: avoid; }
+}

@@ -7,11 +7,11 @@ const sections = [
   { id: 'blog', label: 'Blog' },
 ];
 
-export default function Navbar({ cv }: { cv: boolean }) {
+export default function Navbar({ cv, slides }: { cv: boolean; slides: boolean }) {
   const [active, setActive] = useState('home');
 
   useEffect(() => {
-    if (cv) return;
+    if (cv || slides) return;
 
     const update = () => {
       const atEnd = window.scrollY > 0 &&
@@ -30,16 +30,17 @@ export default function Navbar({ cv }: { cv: boolean }) {
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };
-  }, [cv]);
+  }, [cv, slides]);
 
   return (
     <header className="mast">
       <nav className="wrap" aria-label="Navigation">
         {sections.map(({ id, label }) => (
-          <a key={id} href={`#${id}`} aria-current={!cv && active === id ? 'location' : undefined}>
+          <a key={id} href={`#${id}`} aria-current={!cv && !slides && active === id ? 'location' : undefined}>
             {label}
           </a>
         ))}
+        <a href="#slides" aria-current={slides ? 'page' : undefined}>Slides</a>
         <a href="#cv" aria-current={cv ? 'page' : undefined}>CV</a>
       </nav>
     </header>

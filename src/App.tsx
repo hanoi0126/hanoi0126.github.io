@@ -4,6 +4,7 @@ import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
 import Publications from './components/Publications/Publications';
 import Projects from './components/Projects/Projects';
+import Slides from './components/Slides/Slides';
 import Blog from './components/Blog/Blog';
 import Teaching from './components/Teaching/Teaching';
 import Footer from './components/Footer/Footer';
@@ -15,16 +16,20 @@ function subscribe(onChange: () => void) {
   return () => window.removeEventListener('hashchange', onChange);
 }
 
-function isCV() {
-  return window.location.hash === '#cv' || window.location.hash.startsWith('#cv-');
+function currentPage() {
+  const { hash } = window.location;
+  if (hash === '#cv' || hash.startsWith('#cv-')) return 'cv';
+  return hash === '#slides' ? 'slides' : 'home';
 }
 
 function Pages() {
   const { profile } = useContent();
-  const cv = useSyncExternalStore(subscribe, isCV);
+  const page = useSyncExternalStore(subscribe, currentPage);
+  const cv = page === 'cv';
+  const slides = page === 'slides';
 
   useLayoutEffect(() => {
-    document.title = cv ? `CV · ${profile.name}` : profile.name;
+    document.title = cv ? `CV · ${profile.name}` : slides ? `Slides · ${profile.name}` : profile.name;
     // A deep link may arrive before the YAML or the other page has rendered.
     const target = document.getElementById(window.location.hash.slice(1));
     if (!target) return;
@@ -35,12 +40,12 @@ function Pages() {
         if (target.isConnected && target.id === window.location.hash.slice(1)) scrollToTarget();
       });
     }
-  }, [cv, profile.name]);
+  }, [cv, slides, profile.name]);
 
   return (
     <>
-      <Navbar cv={cv} />
-      {cv ? <CV /> : (
+      <Navbar cv={cv} slides={slides} />
+      {cv ? <CV /> : slides ? <Slides /> : (
         <main className="wrap" id="home">
           <Hero />
           <Publications />
