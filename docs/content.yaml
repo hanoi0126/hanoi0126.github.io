@@ -58,6 +58,19 @@ publications:
     links:
       - label: Journal
         url: https://doi.org/10.20729/0002006761
+    bibtex: |-
+      @article{osaka2026improving,
+        title = {Improving Reference Image Replication for {Tuning-free} Personalized Image Generation},
+        author = {Osaka, Hiroto and Suzuki, Masahiro and Matsuo, Yutaka},
+        journal = {IPSJ Journal},
+        year = {2026},
+        volume = {67},
+        number = {1},
+        pages = {126--139},
+        doi = {10.20729/0002006761},
+        url = {https://doi.org/10.20729/0002006761},
+        note = {In Japanese}
+      }
 
 domesticPapers:
   - id: jsai-2026
@@ -119,6 +132,6 @@ blog:
 teaching:
   - title: Deep Generative Model
     organization: Matsuo–Iwasawa Lab
-    period: 2024–2026
+    period: 2024–Present
     role: Exercise Instructor
     url: https://weblab.t.u-tokyo.ac.jp/lecture/course-list/deep-generative-model/
