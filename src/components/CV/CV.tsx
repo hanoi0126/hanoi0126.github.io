@@ -6,9 +6,18 @@ import './CV.css';
 const pdfURL = '/CV_HirotoOsaka.pdf';
 const labURL = 'https://weblab.t.u-tokyo.ac.jp/en/';
 const roles = [
-  { start: '2025-07', from: 'Jul 2025', title: 'Director, Applied Intelligence' },
-  { start: '2024-04', from: 'Apr 2024', end: '2025-06', to: 'Jun 2025', title: 'Project Manager' },
-  { start: '2023-06', from: 'Jun 2023', end: '2024-03', to: 'Mar 2024', title: 'AI Engineer' },
+  {
+    start: '2025-07', from: 'Jul 2025', title: 'Director, Applied Intelligence',
+    description: 'Lead an enterprise AI business unit, working across strategy, sales, and project delivery.',
+  },
+  {
+    start: '2024-04', from: 'Apr 2024', end: '2025-06', to: 'Jun 2025', title: 'Project Manager',
+    description: 'Managed a generative AI project from planning through development.',
+  },
+  {
+    start: '2023-06', from: 'Jun 2023', end: '2024-03', to: 'Mar 2024', title: 'AI Engineer',
+    description: 'Implemented new generative AI methods in joint research with industry partners.',
+  },
 ];
 
 function Location() {
@@ -93,7 +102,10 @@ function Work() {
               <time dateTime={role.start}>{role.from}</time> –{' '}
               {role.to ? <time dateTime={role.end}>{role.to}</time> : 'Present'}
             </div>
-            <div className="role-title"><h4>{role.title}</h4></div>
+            <div className="role-title">
+              <h4>{role.title}</h4>
+              <p>{role.description}</p>
+            </div>
           </li>
         ))}
       </ol>

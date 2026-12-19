@@ -236,6 +236,15 @@
   position: relative;
 }
 
+#cv .role-title h4 {
+  line-height: 1.5;
+}
+
+#cv .role-title p {
+  margin-top: 1px;
+  line-height: 1.5;
+}
+
 .role:not(:last-child) .role-title {
   padding-bottom: 17px;
 }
@@ -301,6 +310,7 @@
   .cv-location { font-size: 0.85rem; gap: 3px; }
   #cv .role { position: relative; padding-left: 21px; gap: 2px; }
   .role-title { position: static; }
+  #cv .role-title p { margin-top: 2px; }
   .role-title::before, .role:not(:last-child) .role-title::after { top: 0.65rem; left: 5px; }
   #cv .degree h4, #cv .role h4 { font-size: 1rem; }
 }
@@ -332,7 +342,7 @@
   #cv {
     width: 210mm;
     margin: 0;
-    padding: 16mm 15mm 12mm;
+    padding: 13mm 15mm 11mm;
     --date-width: 132px;
     --col-gap: 22px;
     line-height: 1.37;
@@ -342,7 +352,7 @@
   #cv .cv-contact { font-size: 12px; flex-wrap: nowrap; column-gap: 16px; margin-top: 7px; }
   #cv .cv-contact .homepage { display: inline; }
   #cv .statement { font-size: 14px; line-height: 1.4; margin-top: 14px; }
-  #cv section { margin-top: 25px; }
+  #cv section { margin-top: 21px; }
   #cv h2 { font-size: 21.5px; margin-bottom: 12px; gap: 14px; }
   #cv .institution { margin-bottom: 9px; }
   #cv .cv-mark { width: 27px; height: 27px; right: calc(100% + 7px); }
@@ -368,5 +378,6 @@
   }
   #cv .role-title::before { width: 6px; height: 6px; box-shadow: 0 0 0 2px white; }
   #cv .role + .role { margin-top: 0; }
-  #cv .role:not(:last-child) .role-title { padding-bottom: 13px; }
+  #cv .role-title p { margin-top: 1px; line-height: 1.32; }
+  #cv .role:not(:last-child) .role-title { padding-bottom: 9px; }
 }

@@ -131,6 +131,10 @@ test('opens the CV directly and returns to the homepage via the hash', async () 
   const work = within(screen.getByRole('region', { name: 'Work' }));
   expect(work.getAllByRole('heading', { level: 4 }).map(h => h.textContent))
     .toEqual(['Director, Applied Intelligence', 'Project Manager', 'AI Engineer']);
+  const roles = work.getAllByRole('listitem');
+  expect(roles[0]).toHaveTextContent('working across strategy, sales, and project delivery');
+  expect(roles[1]).toHaveTextContent('Managed a generative AI project from planning through development');
+  expect(roles[2]).toHaveTextContent('Implemented new generative AI methods in joint research');
   expect(screen.getAllByRole('article')).toHaveLength(4);
   expect(screen.getByText('2024–Present')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'View PDF' })).toHaveAttribute('href', '/CV_HirotoOsaka.pdf');
