@@ -121,6 +121,40 @@ projects:
     github: https://github.com/hanoi0126/research-time-tracker
     article: https://zenn.dev/hiroto0126/articles/f19adaf776aa16
 
+slides:
+  - title: "Readout Bottleneck in Vision-Language Models"
+    date: "2026-11-05"
+    url: https://www.docswell.com/s/DeepLearning2023/K6N2XW-2026-11-09-112813
+    topic: vision
+  - title: "LaST₀: Latent Spatio-Temporal Chain-of-Thought for Robotic Vision-Language-Action Model"
+    date: "2026-07-02"
+    url: https://www.docswell.com/s/DeepLearning2023/5DMMRD-2026-07-03-160612
+    topic: vision
+  - title: "Latent Visual Reasoning"
+    date: "2026-04-30"
+    url: https://www.docswell.com/s/DeepLearning2023/5Q2M8N-2026-05-01-110027
+    topic: vision
+  - title: "Rethinking the Role of Prompting Strategies in LLM Test-Time Scaling: A Perspective of Probability Theory"
+    date: "2026-01-15"
+    url: https://www.docswell.com/s/DeepLearning2023/5JQ7W1-2026-01-19-131313
+    topic: language
+  - title: "Why Diffusion Models Don’t Memorize: The Role of Implicit Dynamical Regularization in Training"
+    date: "2025-10-30"
+    url: https://www.docswell.com/s/DeepLearning2023/59MQLY-2025-11-11-132245
+    topic: diffusion
+  - title: "Towards Understanding How Knowledge Evolves in Large Vision-Language Models"
+    date: "2025-06-19"
+    url: https://www.docswell.com/s/DeepLearning2023/59VXX7-2025-06-19-143504
+    topic: vision
+  - title: "Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models"
+    date: "2025-05-01"
+    url: https://www.docswell.com/s/DeepLearning2023/5YDJ17-2025-05-01-104237
+    topic: language
+  - title: "Imagine Yourself: Tuning-Free Personalized Image Generation"
+    date: "2024-11-07"
+    url: https://www.docswell.com/s/DeepLearning2023/5MXVX8-2024-11-08-134941
+    topic: diffusion
+
 blog:
   - title: A one-tap research timer with Notion, Vercel and Claude Code
     date: "2026-01-13"
