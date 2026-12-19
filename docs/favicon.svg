@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Orbit</title>
+  <defs>
+    <linearGradient id="planet" x1="0" y1="0" x2=".65" y2="1">
+      <stop stop-color="#7bc6ff"/>
+      <stop offset=".55" stop-color="#4383de"/>
+      <stop offset="1" stop-color="#203b9b"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-31 32 32)">
+    <ellipse cx="32" cy="32" rx="33" ry="9.2" fill="none" stroke="#e29029" stroke-width="4.6"/>
+    <circle cx="32" cy="32" r="22" fill="url(#planet)"/>
+    <path d="M-1 32A33 9.2 0 0 0 65 32" fill="none" stroke="#ffc855" stroke-width="4.8"/>
+  </g>
+</svg>
