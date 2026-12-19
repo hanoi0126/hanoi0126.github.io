@@ -174,9 +174,10 @@
   height: 1em;
 }
 
-#cv .degree h4, #cv .role h4 {
+#cv .timeline-content h4 {
   font-size: 1.04rem;
   font-weight: 510;
+  line-height: 1.5;
 }
 
 #cv .degree h4 {
@@ -202,10 +203,6 @@
   background: #a2b0c2;
 }
 
-#cv .degree p {
-  margin-top: 1px;
-}
-
 #cv .degree p a {
   white-space: nowrap;
 }
@@ -228,35 +225,31 @@
   margin: 0;
 }
 
-#cv .role + .role {
+#cv .timeline > .cv-row + .cv-row {
   margin-top: 0;
 }
 
-.role-title {
+.timeline-content {
   position: relative;
 }
 
-#cv .role-title h4 {
-  line-height: 1.5;
-}
-
-#cv .role-title p {
+#cv .timeline-content p {
   margin-top: 1px;
   line-height: 1.5;
 }
 
-.role:not(:last-child) .role-title {
+.timeline > li:not(:last-child) .timeline-content {
   padding-bottom: 17px;
 }
 
-.role-title::before, .role:not(:last-child) .role-title::after {
+.timeline-content::before, .timeline > li:not(:last-child) .timeline-content::after {
   content: '';
   position: absolute;
   left: -23px;
   top: 0.75rem;
 }
 
-.role-title::before {
+.timeline-content::before {
   width: 8px;
   height: 8px;
   transform: translate(-50%, -50%);
@@ -266,11 +259,11 @@
   box-shadow: 0 0 0 3px var(--bg);
 }
 
-.role:first-child .role-title::before {
+.timeline > li:first-child .timeline-content::before {
   background: var(--accent);
 }
 
-.role:not(:last-child) .role-title::after {
+.timeline > li:not(:last-child) .timeline-content::after {
   width: 1px;
   height: 100%;
   background: #c7d3e0;
@@ -287,7 +280,7 @@
   .cv-date { font-size: 0.83rem; }
   .cv-mark { right: calc(100% + 6px); width: 22px; height: 22px; }
   .cv-mark.neoai { width: 20px; height: 20px; }
-  .role-title::before, .role:not(:last-child) .role-title::after { left: -17px; }
+  .timeline-content::before, .timeline > li:not(:last-child) .timeline-content::after { left: -17px; }
 }
 
 @media (max-width: 605px) {
@@ -308,11 +301,11 @@
   #cv .institution h3 { font-size: 1.05rem; }
   .cv-mark, .cv-mark.neoai { position: static; margin: 0 7px 0 0; }
   .cv-location { font-size: 0.85rem; gap: 3px; }
-  #cv .role { position: relative; padding-left: 21px; gap: 2px; }
-  .role-title { position: static; }
-  #cv .role-title p { margin-top: 2px; }
-  .role-title::before, .role:not(:last-child) .role-title::after { top: 0.65rem; left: 5px; }
-  #cv .degree h4, #cv .role h4 { font-size: 1rem; }
+  #cv .timeline > li { position: relative; padding-left: 21px; gap: 2px; }
+  .timeline-content { position: static; }
+  #cv .timeline-content p { margin-top: 2px; }
+  .timeline-content::before, .timeline > li:not(:last-child) .timeline-content::after { top: 0.65rem; left: 5px; }
+  #cv .timeline-content h4 { font-size: 1rem; }
 }
 
 @media (max-width: 410px) {
@@ -372,12 +365,12 @@
   #cv .thesis { column-gap: 10px; }
   #cv .thesis span + span { padding-left: 10px; }
   #cv .cv-label { font-size: 16px; line-height: 1.25; margin: 13px 0 9px; }
-  #cv .role-title::before, #cv .role:not(:last-child) .role-title::after {
+  #cv .timeline-content::before, #cv .timeline > li:not(:last-child) .timeline-content::after {
     top: 9px;
     left: -17px;
   }
-  #cv .role-title::before { width: 6px; height: 6px; box-shadow: 0 0 0 2px white; }
-  #cv .role + .role { margin-top: 0; }
-  #cv .role-title p { margin-top: 1px; line-height: 1.32; }
-  #cv .role:not(:last-child) .role-title { padding-bottom: 9px; }
+  #cv .timeline-content::before { width: 6px; height: 6px; box-shadow: 0 0 0 2px white; }
+  #cv .timeline > .cv-row + .cv-row { margin-top: 0; }
+  #cv .timeline-content p { margin-top: 1px; line-height: 1.32; }
+  #cv .timeline > li:not(:last-child) .timeline-content { padding-bottom: 9px; }
 }

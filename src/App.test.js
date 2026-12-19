@@ -127,7 +127,10 @@ test('opens the CV directly and returns to the homepage via the hash', async () 
   expect(screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent))
     .toEqual(['Education', 'Work', 'Publications', 'Teaching']);
   const education = within(screen.getByRole('region', { name: 'Education' }));
-  expect(education.getAllByRole('link', { name: 'Prof. Yutaka Matsuo' })).toHaveLength(2);
+  const degrees = within(education.getByRole('list', { name: 'Degrees at the University of Tokyo' }));
+  expect(degrees.getAllByRole('listitem').map(item => within(item).getByRole('heading').textContent))
+    .toEqual(['Master’s Department of Technology Management for Innovation', 'Bachelor’s Department of Systems Innovation']);
+  expect(degrees.getAllByRole('link', { name: 'Prof. Yutaka Matsuo' })).toHaveLength(2);
   const work = within(screen.getByRole('region', { name: 'Work' }));
   expect(work.getAllByRole('heading', { level: 4 }).map(h => h.textContent))
     .toEqual(['Director, Applied Intelligence', 'Project Manager', 'AI Engineer']);

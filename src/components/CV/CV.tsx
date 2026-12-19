@@ -51,35 +51,37 @@ function Education() {
         </h3>
         <Location />
       </div>
-      <div className="cv-row degree">
-        <div className="cv-date"><time dateTime="2025-04">Apr 2025</time> – Present</div>
-        <div>
-          <h4>
-            <span className="degree-code">Master’s</span>{' '}
-            <span>Department of Technology Management for Innovation</span>
-          </h4>
-          <p className="thesis">
-            <span><ExternalLink href={labURL}>Matsuo–Iwasawa Lab</ExternalLink>, Graduate School of Engineering</span>
-            <Advisor />
-          </p>
-        </div>
-      </div>
-      <div className="cv-row degree">
-        <div className="cv-date">
-          <time dateTime="2021-04">Apr 2021</time> – <time dateTime="2025-03">Mar 2025</time>
-        </div>
-        <div>
-          <h4>
-            <span className="degree-code">Bachelor’s</span>{' '}
-            <span>Department of Systems Innovation</span>
-          </h4>
-          <p>Program for Social Innovation (PSI), Faculty of Engineering</p>
-          <p className="thesis">
-            <span>Thesis research at the <ExternalLink href={labURL}>Matsuo–Iwasawa Lab</ExternalLink></span>
-            <Advisor />
-          </p>
-        </div>
-      </div>
+      <ol className="timeline" aria-label="Degrees at the University of Tokyo">
+        <li className="cv-row degree">
+          <div className="cv-date"><time dateTime="2025-04">Apr 2025</time> – Present</div>
+          <div className="timeline-content">
+            <h4>
+              <span className="degree-code">Master’s</span>{' '}
+              <span>Department of Technology Management for Innovation</span>
+            </h4>
+            <p className="thesis">
+              <span><ExternalLink href={labURL}>Matsuo–Iwasawa Lab</ExternalLink>, Graduate School of Engineering</span>
+              <Advisor />
+            </p>
+          </div>
+        </li>
+        <li className="cv-row degree">
+          <div className="cv-date">
+            <time dateTime="2021-04">Apr 2021</time> – <time dateTime="2025-03">Mar 2025</time>
+          </div>
+          <div className="timeline-content">
+            <h4>
+              <span className="degree-code">Bachelor’s</span>{' '}
+              <span>Department of Systems Innovation</span>
+            </h4>
+            <p>Program for Social Innovation (PSI), Faculty of Engineering</p>
+            <p className="thesis">
+              <span>Thesis research at the <ExternalLink href={labURL}>Matsuo–Iwasawa Lab</ExternalLink></span>
+              <Advisor />
+            </p>
+          </div>
+        </li>
+      </ol>
     </section>
   );
 }
@@ -97,12 +99,12 @@ function Work() {
       </div>
       <ol className="timeline" aria-label="Positions at neoAI">
         {roles.map(role => (
-          <li key={role.start} className="cv-row role">
+          <li key={role.start} className="cv-row">
             <div className="cv-date">
               <time dateTime={role.start}>{role.from}</time> –{' '}
               {role.to ? <time dateTime={role.end}>{role.to}</time> : 'Present'}
             </div>
-            <div className="role-title">
+            <div className="timeline-content">
               <h4>{role.title}</h4>
               <p>{role.description}</p>
             </div>
