@@ -24,7 +24,6 @@ function PaperDetails({ paper, children }: { paper: Paper | Publication; childre
         <span className="venue">{paper.venue}</span>
         {paper.links.map(link => (
           <ExternalLink key={link.url} href={link.url}>
-            {link.label === 'PDF' && <Icon name="pdf" />}
             {link.label}
           </ExternalLink>
         ))}
@@ -50,7 +49,7 @@ export default function Publications() {
                 <button
                   aria-haspopup="dialog"
                   onClick={() => paper.bibtex && setDialog({
-                    title: `BibTeX · ${paper.links[0].label}`,
+                    title: `BibTeX · ${paper.venue}`,
                     bibtex: paper.bibtex,
                   })}
                 >

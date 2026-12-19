@@ -7,19 +7,18 @@ const sections = [
   { id: 'blog', label: 'Blog' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ cv }: { cv: boolean }) {
   const [active, setActive] = useState('home');
 
   useEffect(() => {
-    // The original URL may contain an anchor before content.yaml has loaded.
-    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+    if (cv) return;
 
     const update = () => {
       const atEnd = window.scrollY > 0 &&
         window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       const current = sections.filter(({ id }) => {
         const section = document.getElementById(id);
-        return section && section.getBoundingClientRect().top <= 120;
+        return section && section.getBoundingClientRect().top <= 136;
       });
       setActive(atEnd ? 'blog' : current[current.length - 1]?.id ?? 'home');
     };
@@ -31,16 +30,17 @@ export default function Navbar() {
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };
-  }, []);
+  }, [cv]);
 
   return (
-    <header className="wrap" id="home">
-      <nav aria-label="Navigation">
+    <header className="mast">
+      <nav className="wrap" aria-label="Navigation">
         {sections.map(({ id, label }) => (
-          <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>
+          <a key={id} href={`#${id}`} aria-current={!cv && active === id ? 'location' : undefined}>
             {label}
           </a>
         ))}
+        <a href="#cv" aria-current={cv ? 'page' : undefined}>CV</a>
       </nav>
     </header>
   );

@@ -1,0 +1,372 @@
+.cv-contact {
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  gap: 4px 24px;
+  font-size: 0.96rem;
+  flex-wrap: wrap;
+  margin-top: 11px;
+}
+
+#cv {
+  padding-top: 48px;
+  --date-width: 172px;
+  --col-gap: 28px;
+}
+
+#cv .statement {
+  font-size: 1.09rem;
+  line-height: 1.7;
+  max-width: 48em;
+  margin-top: 20px;
+  text-wrap: pretty;
+}
+
+#cv section {
+  margin-top: 39px;
+}
+
+#cv h2 {
+  font-size: 1.88rem;
+  margin-bottom: 17px;
+}
+
+.cv-row {
+  display: grid;
+  grid-template-columns: var(--date-width) minmax(0, 1fr);
+  gap: var(--col-gap);
+  align-items: baseline;
+  line-height: 1.55;
+  scroll-margin-top: 24px;
+}
+
+.cv-row + .cv-row {
+  margin-top: 17px;
+}
+
+.cv-row h3, .cv-row h4 {
+  font-size: 1.075rem;
+  font-weight: 550;
+  line-height: 1.46;
+}
+
+.cv-row p {
+  color: var(--sub);
+  font-size: 0.97rem;
+  margin-top: 3px;
+  text-wrap: pretty;
+}
+
+.cv-row p a {
+  color: var(--accent);
+}
+
+.cv-date {
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--sub);
+  white-space: nowrap;
+}
+
+#cv-publications .cv-row u {
+  color: var(--accent);
+  text-underline-offset: 3px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.cv-label {
+  font: 500 1.34rem/1.35 var(--title);
+  margin: 22px 0 14px;
+  letter-spacing: -0.01em;
+}
+
+#cv .actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.925rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+#cv .actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+}
+
+#cv .actions a + a::before {
+  content: "";
+  display: block;
+  height: 15px;
+  width: 1px;
+  background: var(--line);
+  margin-right: 14px;
+}
+
+.cv-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+}
+
+#cv section, #cv .statement, #cv .cv-contact {
+  scroll-margin-top: 16px;
+}
+
+#cv a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#cv .cv-contact .homepage {
+  display: none;
+}
+
+#cv .institution {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0 0 12px calc(var(--date-width) + var(--col-gap));
+}
+
+#cv .institution h3 {
+  display: flex;
+  align-items: center;
+  position: relative;
+  font-size: 1.15rem;
+  font-weight: 640;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.cv-mark {
+  position: absolute;
+  right: calc(100% + 10px);
+  height: 26px;
+  width: 26px;
+  object-fit: contain;
+}
+
+.cv-mark.neoai {
+  width: 24px;
+  height: 24px;
+  margin-right: 1px;
+}
+
+.cv-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 0.94rem;
+  color: var(--sub);
+}
+
+.cv-location svg {
+  width: 1em;
+  height: 1em;
+}
+
+#cv .degree h4, #cv .role h4 {
+  font-size: 1.04rem;
+  font-weight: 510;
+}
+
+#cv .degree h4 {
+  display: flex;
+  align-items: baseline;
+  text-wrap: pretty;
+}
+
+.degree-code {
+  flex: none;
+  width: 6em;
+  font-weight: 600;
+  position: relative;
+}
+
+.degree-code::after {
+  content: "";
+  position: absolute;
+  right: 0.64em;
+  top: 0.25em;
+  height: 0.96em;
+  width: 1px;
+  background: #a2b0c2;
+}
+
+#cv .degree p {
+  margin-top: 1px;
+}
+
+#cv .degree p a {
+  white-space: nowrap;
+}
+
+.thesis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 14px;
+}
+
+.thesis span + span {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#cv .role + .role {
+  margin-top: 0;
+}
+
+.role-title {
+  position: relative;
+}
+
+.role:not(:last-child) .role-title {
+  padding-bottom: 17px;
+}
+
+.role-title::before, .role:not(:last-child) .role-title::after {
+  content: '';
+  position: absolute;
+  left: -23px;
+  top: 0.75rem;
+}
+
+.role-title::before {
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #a2b6cd;
+  z-index: 1;
+  box-shadow: 0 0 0 3px var(--bg);
+}
+
+.role:first-child .role-title::before {
+  background: var(--accent);
+}
+
+.role:not(:last-child) .role-title::after {
+  width: 1px;
+  height: 100%;
+  background: #c7d3e0;
+  transform: translateX(-0.5px);
+}
+
+@media screen and (max-width: 942px) {
+  .thesis { flex-direction: column; }
+  .thesis span + span { padding: 0; border: 0; }
+}
+
+@media (max-width: 780px) {
+  #cv { --date-width: 146px; --col-gap: 29px; }
+  .cv-date { font-size: 0.83rem; }
+  .cv-mark { right: calc(100% + 6px); width: 22px; height: 22px; }
+  .cv-mark.neoai { width: 20px; height: 20px; }
+  .role-title::before, .role:not(:last-child) .role-title::after { left: -17px; }
+}
+
+@media (max-width: 605px) {
+  #cv { padding-top: 32px; }
+  .cv-contact { font-size: 0.9rem; gap: 4px 16px; }
+  .cv-contact a:first-child { width: 100%; }
+  #cv .statement { font-size: 1rem; margin-top: 16px; }
+  #cv section { margin-top: 29px; }
+  #cv h2 { font-size: 1.7rem; margin-bottom: 12px; }
+  .cv-row { grid-template-columns: 1fr; gap: 4px; }
+  .cv-date { font-size: 0.85rem; }
+  .cv-row h3, .cv-row h4 { font-size: 1.01rem; }
+  .cv-row p { font-size: 0.93rem; }
+  .cv-label { font-size: 1.21rem; margin: 14px 0; }
+  #cv .actions { font-size: 0.87rem; gap: 9px; }
+  #cv .actions a + a::before { margin-right: 9px; }
+  #cv .institution { margin-left: 0; margin-bottom: 13px; }
+  #cv .institution h3 { font-size: 1.05rem; }
+  .cv-mark, .cv-mark.neoai { position: static; margin: 0 7px 0 0; }
+  .cv-location { font-size: 0.85rem; gap: 3px; }
+  #cv .role { position: relative; padding-left: 21px; gap: 2px; }
+  .role-title { position: static; }
+  .role-title::before, .role:not(:last-child) .role-title::after { top: 0.65rem; left: 5px; }
+  #cv .degree h4, #cv .role h4 { font-size: 1rem; }
+}
+
+@media (max-width: 410px) {
+  #cv .cv-top { display: block; }
+  #cv .cv-contact { margin-top: 3px; }
+  #cv .cv-location { width: 100%; }
+  #cv .institution .cv-location { margin-left: 29px; }
+}
+
+@media (max-width: 365px) {
+  #cv .actions { font-size: 0.81rem; }
+}
+
+@page cv {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    background: white;
+    --bg: #fff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  #cv .actions { display: none !important; }
+  #cv {
+    width: 210mm;
+    margin: 0;
+    padding: 16mm 15mm 12mm;
+    --date-width: 132px;
+    --col-gap: 22px;
+    line-height: 1.37;
+    page: cv;
+  }
+  #cv h1 { font-size: 37px; }
+  #cv .cv-contact { font-size: 12px; flex-wrap: nowrap; column-gap: 16px; margin-top: 7px; }
+  #cv .cv-contact .homepage { display: inline; }
+  #cv .statement { font-size: 14px; line-height: 1.4; margin-top: 14px; }
+  #cv section { margin-top: 25px; }
+  #cv h2 { font-size: 21.5px; margin-bottom: 12px; gap: 14px; }
+  #cv .institution { margin-bottom: 9px; }
+  #cv .cv-mark { width: 27px; height: 27px; right: calc(100% + 7px); }
+  #cv .cv-mark.neoai { width: 22px; height: 22px; margin-right: 2px; }
+  #cv .institution h3 { font-size: 15.5px; }
+  #cv .institution span { font-size: 13px; }
+  #cv .cv-row { line-height: 1.36; }
+  #cv .cv-row + .cv-row { margin-top: 11px; }
+  #cv .cv-date { font-size: 12.5px; }
+  #cv .cv-row h4, #cv .cv-row h3 {
+    font-size: 14.1px;
+    letter-spacing: -0.012em;
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+  #cv .cv-row p { font-size: 13px; margin-top: 3px; line-height: 1.34; text-wrap: pretty; }
+  #cv .thesis { column-gap: 10px; }
+  #cv .thesis span + span { padding-left: 10px; }
+  #cv .cv-label { font-size: 16px; line-height: 1.25; margin: 13px 0 9px; }
+  #cv .role-title::before, #cv .role:not(:last-child) .role-title::after {
+    top: 9px;
+    left: -17px;
+  }
+  #cv .role-title::before { width: 6px; height: 6px; box-shadow: 0 0 0 2px white; }
+  #cv .role + .role { margin-top: 0; }
+  #cv .role:not(:last-child) .role-title { padding-bottom: 13px; }
+}

@@ -1,17 +1,16 @@
-header {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  min-height: 83px;
-  border-bottom: 1px solid var(--line);
-}
-
-nav, nav a {
-  display: flex;
-  align-items: center;
+.mast {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
 }
 
 nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 82px;
+  border-bottom: 1px solid var(--line);
   gap: 30px;
   color: var(--sub);
   font-weight: 500;
@@ -19,6 +18,9 @@ nav {
 }
 
 nav a {
+  display: flex;
+  align-items: center;
+  letter-spacing: -0.005em;
   min-height: 44px;
   position: relative;
 }
@@ -33,40 +35,27 @@ nav a[aria-current]::after {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 3px;
+  bottom: 2px;
   background: var(--accent);
 }
 
 @media (max-width: 780px) {
-  header {
-    min-height: 72px;
-  }
-
   nav {
-    gap: 20px;
+    min-height: 70px;
   }
 }
 
 @media (max-width: 605px) {
-  header {
-    min-height: 64px;
-  }
-
   nav {
+    min-height: 62px;
     gap: 16px;
-    font-size: 0.876rem;
-  }
-}
-
-@media (max-width: 410px) {
-  nav {
-    gap: 12px;
+    font-size: 0.88rem;
   }
 }
 
 @media (max-width: 365px) {
   nav {
-    gap: 10px;
-    font-size: 0.83rem;
+    gap: 11px;
+    font-size: 0.84rem;
   }
 }

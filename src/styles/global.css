@@ -13,7 +13,7 @@
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
 
   color-scheme: light;
-  scroll-padding-top: 28px;
+  scroll-padding-top: 85px;
   scroll-behavior: smooth;
 }
 
@@ -82,6 +82,12 @@ svg {
 svg.solid {
   fill: currentColor;
   stroke: none;
+}
+
+@media (max-width: 580px) {
+  :root {
+    scroll-padding-top: 72px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

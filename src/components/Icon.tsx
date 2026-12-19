@@ -14,9 +14,6 @@ const icons = {
   x: (
     <><path fillRule="evenodd" d="M18.9 2H22l-7.56 8.64L23 22h-6.7l-5.25-6.86L5 22H2l7.64-8.7L1.5 2H8.4l4.74 6.27ZM17.34 20h1.93L7.31 3.9H5.25Z" /></>
   ),
-  pdf: (
-    <><path d="M13 2H5v20h14V8Zm0 0v6h6M8.5 12h7m-7 4h5" /></>
-  ),
   book: (
     <path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20" />
   ),

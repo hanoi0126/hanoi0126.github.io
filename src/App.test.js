@@ -12,17 +12,19 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  window.history.replaceState(null, '', '/');
   delete global.fetch;
   delete HTMLDialogElement.prototype.showModal;
   delete HTMLDialogElement.prototype.close;
 });
 
-test('keeps Teaching on the page and only the three primary links in navigation', async () => {
+test('keeps Teaching on the homepage and links to the CV in the navigation', async () => {
   render(<App />);
   const nav = await screen.findByRole('navigation');
   const links = within(nav).getAllByRole('link');
-  expect(links.map(link => link.textContent)).toEqual(['About', 'Publications', 'Blog']);
-  links.forEach(link => expect(document.getElementById(link.hash.slice(1))).toBeInTheDocument());
+  expect(links.map(link => link.textContent)).toEqual(['About', 'Publications', 'Blog', 'CV']);
+  expect(links[3]).toHaveAttribute('href', '#cv');
+  links.slice(0, 3).forEach(link => expect(document.getElementById(link.hash.slice(1))).toBeInTheDocument());
   expect(screen.getByRole('heading', { name: 'Teaching' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'Deep Generative Model' })).toBeInTheDocument();
   const blog = screen.getByRole('region', { name: 'Blog' });
@@ -33,6 +35,7 @@ test('links the bio to the visual reasoning paper and credits Hiroto in each pap
   render(<App />);
   const bio = await screen.findByRole('region', { name: 'Hiroto Osaka' });
   expect(bio).toHaveTextContent('Applied Intelligence Division');
+  expect(screen.getAllByRole('link', { name: 'LinkedIn' })).toHaveLength(1);
   expect(within(bio).getByRole('link', { name: 'LinkedIn' }))
     .toHaveAttribute('href', 'https://www.linkedin.com/in/hiroto-osaka-7930562b1/');
   expect(bio).not.toHaveTextContent('IPSJ');
@@ -106,6 +109,37 @@ test('shows a zoomable figure and the arXiv citation', async () => {
   fireEvent.click(within(dialog).getByRole('button', { name: 'Zoom in' }));
   expect(within(dialog).getByRole('button', { name: 'Fit' })).toBeInTheDocument();
   fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
-  fireEvent.click(screen.getByRole('button', { name: 'BibTeX' }));
+  const citations = screen.getAllByRole('button', { name: 'BibTeX' });
+  expect(citations).toHaveLength(2);
+  fireEvent.click(citations[0]);
   expect(screen.getByRole('dialog')).toHaveTextContent('eprint = {2607.12815}');
+  fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+  fireEvent.click(citations[1]);
+  expect(screen.getByRole('dialog', { name: 'BibTeX · IPSJ 2026' }))
+    .toHaveTextContent('doi = {10.20729/0002006761}');
+});
+
+test('opens the CV directly and returns to the homepage via the hash', async () => {
+  window.history.replaceState(null, '', '/#cv');
+  render(<App />);
+  const nav = await screen.findByRole('navigation');
+  expect(within(nav).getByRole('link', { name: 'CV' })).toHaveAttribute('aria-current', 'page');
+  expect(screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent))
+    .toEqual(['Education', 'Work', 'Publications', 'Teaching']);
+  const education = within(screen.getByRole('region', { name: 'Education' }));
+  expect(education.getAllByRole('link', { name: 'Prof. Yutaka Matsuo' })).toHaveLength(2);
+  const work = within(screen.getByRole('region', { name: 'Work' }));
+  expect(work.getAllByRole('heading', { level: 4 }).map(h => h.textContent))
+    .toEqual(['Director, Applied Intelligence', 'Project Manager', 'AI Engineer']);
+  expect(screen.getAllByRole('article')).toHaveLength(4);
+  expect(screen.getByText('2024–Present')).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'View PDF' })).toHaveAttribute('href', '/CV_HirotoOsaka.pdf');
+  const download = screen.getByRole('link', { name: 'Download PDF' });
+  expect(download).toHaveAttribute('download', 'CV_HirotoOsaka.pdf');
+  expect(download).toHaveAttribute('href', '/CV_HirotoOsaka.pdf');
+
+  window.history.replaceState(null, '', '/#publications');
+  fireEvent(window, new HashChangeEvent('hashchange'));
+  expect(await screen.findByRole('region', { name: 'Projects' })).toBeInTheDocument();
+  expect(screen.queryByRole('region', { name: 'Education' })).not.toBeInTheDocument();
 });
