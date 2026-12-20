@@ -57,6 +57,7 @@ publications:
     links:
       - label: Journal
         url: https://doi.org/10.20729/0002006761
+    code: https://github.com/hanoi0126/reference-image-replication
     bibtex: |-
       @article{osaka2026improving,
         title = {Improving Reference Image Replication for {Tuning-free} Personalized Image Generation},

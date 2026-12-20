@@ -105,7 +105,7 @@ test('loads the zoomable dashboard only after opening its dialog', async () => {
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
 
-test('offers arXiv, BibTeX and Code in order for the ICLR paper', async () => {
+test('shows the correct resource links in order for each peer-reviewed paper', async () => {
   render(<App />);
   const section = await screen.findByRole('region', { name: 'Peer-Reviewed Publications' });
   const [iclr, ipsj] = within(section).getAllByRole('article');
@@ -116,7 +116,11 @@ test('offers arXiv, BibTeX and Code in order for the ICLR paper', async () => {
     .toHaveAttribute('href', 'https://arxiv.org/abs/2607.12815');
   expect(paper.getByRole('link', { name: 'Code' }))
     .toHaveAttribute('href', 'https://github.com/hanoi0126/vlm-image-dependence');
-  expect(within(ipsj).queryByRole('link', { name: 'Code' })).not.toBeInTheDocument();
+  const journal = within(ipsj);
+  const journalActions = journal.getAllByText(/^(Journal|BibTeX|Code)$/);
+  expect(journalActions.map(item => item.textContent)).toEqual(['Journal', 'BibTeX', 'Code']);
+  expect(journal.getByRole('link', { name: 'Code' }))
+    .toHaveAttribute('href', 'https://github.com/hanoi0126/reference-image-replication');
 });
 
 test('shows a zoomable figure and the arXiv citation', async () => {
