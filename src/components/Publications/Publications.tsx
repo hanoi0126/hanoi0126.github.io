@@ -56,6 +56,7 @@ export default function Publications() {
                   BibTeX
                 </button>
               )}
+              {paper.code && <ExternalLink href={paper.code}>Code</ExternalLink>}
             </PaperDetails>
             <button
               className="plate"

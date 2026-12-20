@@ -105,6 +105,20 @@ test('loads the zoomable dashboard only after opening its dialog', async () => {
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
 
+test('offers arXiv, BibTeX and Code in order for the ICLR paper', async () => {
+  render(<App />);
+  const section = await screen.findByRole('region', { name: 'Peer-Reviewed Publications' });
+  const [iclr, ipsj] = within(section).getAllByRole('article');
+  const paper = within(iclr);
+  const actions = paper.getAllByText(/^(arXiv|PDF|BibTeX|Code)$/);
+  expect(actions.map(item => item.textContent)).toEqual(['arXiv', 'BibTeX', 'Code']);
+  expect(paper.getByRole('link', { name: 'arXiv' }))
+    .toHaveAttribute('href', 'https://arxiv.org/abs/2607.12815');
+  expect(paper.getByRole('link', { name: 'Code' }))
+    .toHaveAttribute('href', 'https://github.com/hanoi0126/vlm-image-dependence');
+  expect(within(ipsj).queryByRole('link', { name: 'Code' })).not.toBeInTheDocument();
+});
+
 test('shows a zoomable figure and the arXiv citation', async () => {
   render(<App />);
   fireEvent.click(await screen.findByRole('button', { name: /Enlarge figure for IPSJ/ }));

@@ -20,6 +20,7 @@ export interface Publication extends Paper {
   summary: string;
   figure: ImageDetail & { caption: string };
   bibtex?: string;
+  code?: string;
 }
 
 export interface Deck {
