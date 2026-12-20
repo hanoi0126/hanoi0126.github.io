@@ -28,8 +28,7 @@ publications:
     links:
       - label: arXiv
         url: https://arxiv.org/abs/2607.12815
-      - label: PDF
-        url: https://arxiv.org/pdf/2607.12815
+    code: https://github.com/hanoi0126/vlm-image-dependence
     bibtex: |-
       @misc{osaka2026keeps,
         title = {What Keeps Vision-Language Models Looking at the Image?},
